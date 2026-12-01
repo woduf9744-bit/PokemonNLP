@@ -1,0 +1,17 @@
+{
+  "project_topic": "한국어 포켓몬 도감 설명을 이용한 타입 분류",
+  "seed": 42,
+  "data": {
+    "train": "data/processed/train.jsonl",
+    "valid": "data/processed/valid.jsonl",
+    "test": "data/processed/test.jsonl"
+  },
+  "vocab": {
+    "tokenizer": "whitespace",
+    "min_freq": 2,
+    "max_size": null,
+    "output": "vocab.json"
+  },
+  "results_dir": "results",
+  "pokeapi_revision": "de6760be38b60a3024f1d9054330ff265f0dc619"
+}

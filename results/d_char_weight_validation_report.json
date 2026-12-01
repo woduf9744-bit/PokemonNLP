@@ -1,0 +1,189 @@
+{
+  "status": "D_character_feature_weight_tuning_validation_completed_test_not_loaded",
+  "selection_metric": "validation_macro_f1",
+  "tie_breakers": [
+    "validation_accuracy",
+    "keep_weight_1_on_exact_tie",
+    "closest_to_weight_1"
+  ],
+  "changed_factor_only": "character_feature_weight_in_FeatureUnion",
+  "candidate_character_feature_weights": [
+    0.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5
+  ],
+  "fixed_word_feature_weight": 1.0,
+  "fixed_character_ngram_range": [
+    2,
+    2
+  ],
+  "fixed_character_min_df": 2,
+  "fixed_C": 1.0,
+  "fixed_class_weight": "balanced",
+  "selected_character_feature_weight": 1.25,
+  "selected_valid_accuracy": 0.8690476190476191,
+  "selected_valid_macro_f1": 0.8572368849788206,
+  "train_descriptions": 766,
+  "valid_descriptions": 168,
+  "train_species": 120,
+  "valid_species": 26,
+  "train_valid_group_overlap": 0,
+  "train_only_vocab_size_excluding_special_tokens": 1495,
+  "word_idf_fit_split": "train_only",
+  "character_idf_fit_split": "train_only",
+  "test_used": false,
+  "saved_model": "models\\D_word_char_linearsvc_char2_min_df2_weight_tuned.joblib",
+  "saved_tuning_table": "results\\d_char_weight_tuning_validation.csv",
+  "saved_validation_predictions": "results\\d_char_weight_validation_predictions.csv",
+  "saved_validation_report": "results\\d_char_weight_validation_report.json",
+  "candidate_results": [
+    {
+      "model": "D1_word_char_linearsvc_char2gram_min_df2",
+      "character_feature_weight": 0.5,
+      "word_feature_weight": 1.0,
+      "character_ngram_range": "2-2",
+      "character_min_df": 2,
+      "C": 1.0,
+      "class_weight": "balanced",
+      "train_descriptions": 766,
+      "valid_descriptions": 168,
+      "valid_accuracy": 0.7916666666666666,
+      "valid_macro_f1": 0.7667249417249418,
+      "is_existing_weight_1_baseline": false,
+      "selected": false
+    },
+    {
+      "model": "D1_word_char_linearsvc_char2gram_min_df2",
+      "character_feature_weight": 0.75,
+      "word_feature_weight": 1.0,
+      "character_ngram_range": "2-2",
+      "character_min_df": 2,
+      "C": 1.0,
+      "class_weight": "balanced",
+      "train_descriptions": 766,
+      "valid_descriptions": 168,
+      "valid_accuracy": 0.8333333333333334,
+      "valid_macro_f1": 0.8094500467127231,
+      "is_existing_weight_1_baseline": false,
+      "selected": false
+    },
+    {
+      "model": "D1_word_char_linearsvc_char2gram_min_df2",
+      "character_feature_weight": 1.0,
+      "word_feature_weight": 1.0,
+      "character_ngram_range": "2-2",
+      "character_min_df": 2,
+      "C": 1.0,
+      "class_weight": "balanced",
+      "train_descriptions": 766,
+      "valid_descriptions": 168,
+      "valid_accuracy": 0.8571428571428571,
+      "valid_macro_f1": 0.8444591072010428,
+      "is_existing_weight_1_baseline": true,
+      "selected": false
+    },
+    {
+      "model": "D1_word_char_linearsvc_char2gram_min_df2",
+      "character_feature_weight": 1.25,
+      "word_feature_weight": 1.0,
+      "character_ngram_range": "2-2",
+      "character_min_df": 2,
+      "C": 1.0,
+      "class_weight": "balanced",
+      "train_descriptions": 766,
+      "valid_descriptions": 168,
+      "valid_accuracy": 0.8690476190476191,
+      "valid_macro_f1": 0.8572368849788206,
+      "is_existing_weight_1_baseline": false,
+      "selected": true
+    },
+    {
+      "model": "D1_word_char_linearsvc_char2gram_min_df2",
+      "character_feature_weight": 1.5,
+      "word_feature_weight": 1.0,
+      "character_ngram_range": "2-2",
+      "character_min_df": 2,
+      "C": 1.0,
+      "class_weight": "balanced",
+      "train_descriptions": 766,
+      "valid_descriptions": 168,
+      "valid_accuracy": 0.8630952380952381,
+      "valid_macro_f1": 0.8471689000681544,
+      "is_existing_weight_1_baseline": false,
+      "selected": false
+    }
+  ],
+  "label_order": [
+    "불꽃",
+    "물",
+    "풀",
+    "전기"
+  ],
+  "valid_confusion_matrix": [
+    [
+      20,
+      2,
+      1,
+      0
+    ],
+    [
+      1,
+      80,
+      3,
+      2
+    ],
+    [
+      0,
+      7,
+      19,
+      0
+    ],
+    [
+      0,
+      5,
+      1,
+      27
+    ]
+  ],
+  "classification_report": {
+    "불꽃": {
+      "precision": 0.9523809523809523,
+      "recall": 0.8695652173913043,
+      "f1-score": 0.9090909090909091,
+      "support": 23.0
+    },
+    "물": {
+      "precision": 0.851063829787234,
+      "recall": 0.9302325581395349,
+      "f1-score": 0.8888888888888888,
+      "support": 86.0
+    },
+    "풀": {
+      "precision": 0.7916666666666666,
+      "recall": 0.7307692307692307,
+      "f1-score": 0.76,
+      "support": 26.0
+    },
+    "전기": {
+      "precision": 0.9310344827586207,
+      "recall": 0.8181818181818182,
+      "f1-score": 0.8709677419354839,
+      "support": 33.0
+    },
+    "accuracy": 0.8690476190476191,
+    "macro avg": {
+      "precision": 0.8815364828983684,
+      "recall": 0.837187206120472,
+      "f1-score": 0.8572368849788206,
+      "support": 168.0
+    },
+    "weighted avg": {
+      "precision": 0.8714507293501896,
+      "recall": 0.8690476190476191,
+      "f1-score": 0.8681873264131329,
+      "support": 168.0
+    }
+  }
+}

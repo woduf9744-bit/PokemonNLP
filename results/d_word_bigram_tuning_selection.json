@@ -1,0 +1,115 @@
+{
+  "status": "D_word_bigram_validation_completed_test_not_loaded",
+  "selection_metric": "validation_macro_f1",
+  "tie_breakers": [
+    "validation_accuracy",
+    "prefer_simpler_no_bigram_on_exact_tie"
+  ],
+  "changed_factor_only": "addition_of_word_bigram_tfidf_branch",
+  "experiments": [
+    "D1_baseline_no_word_bigram",
+    "D2_plus_word_bigram"
+  ],
+  "selected_experiment": "D1_baseline_no_word_bigram",
+  "selected_valid_accuracy": 0.8690476190476191,
+  "selected_valid_macro_f1": 0.8572368849788206,
+  "fixed_train_descriptions": 766,
+  "fixed_valid_descriptions": 168,
+  "train_species": 120,
+  "valid_species": 26,
+  "train_valid_group_overlap": 0,
+  "train_only_vocabulary_size_excluding_special_tokens": 1495,
+  "word_idf_fit_split": "train_only",
+  "character_idf_fit_split": "train_only",
+  "bigram_idf_fit_split": "train_only_if_branch_enabled",
+  "fixed_word_weight": 1.0,
+  "fixed_character_analyzer": "char",
+  "fixed_character_ngram_range": [
+    2,
+    2
+  ],
+  "fixed_character_min_df": 2,
+  "fixed_character_weight": 1.25,
+  "fixed_classifier": "LinearSVC",
+  "fixed_C": 1.0,
+  "fixed_class_weight": "balanced",
+  "test_used": false,
+  "label_order": [
+    "불꽃",
+    "물",
+    "풀",
+    "전기"
+  ],
+  "valid_confusion_matrix": [
+    [
+      20,
+      2,
+      1,
+      0
+    ],
+    [
+      1,
+      80,
+      3,
+      2
+    ],
+    [
+      0,
+      7,
+      19,
+      0
+    ],
+    [
+      0,
+      5,
+      1,
+      27
+    ]
+  ],
+  "saved_model": "models\\D_word_char_linearsvc_word_bigram_experiment.joblib",
+  "saved_tuning_table": "results\\d_word_bigram_tuning_validation.csv",
+  "saved_validation_predictions": "results\\d_word_bigram_validation_predictions.csv",
+  "saved_validation_report": "results\\d_word_bigram_validation_report.json",
+  "candidate_results": [
+    {
+      "experiment": "D1_baseline_no_word_bigram",
+      "word_bigram_added": false,
+      "word_bigram_ngram_range": "not_used",
+      "word_bigram_min_df": "not_used",
+      "word_bigram_weight": "not_used",
+      "word_weight": 1.0,
+      "character_analyzer": "char",
+      "character_ngram_range": "2-2",
+      "character_min_df": 2,
+      "character_weight": 1.25,
+      "classifier": "LinearSVC",
+      "C": 1.0,
+      "class_weight": "balanced",
+      "train_descriptions": 766,
+      "valid_descriptions": 168,
+      "valid_accuracy": 0.8690476190476191,
+      "valid_macro_f1": 0.8572368849788206,
+      "selected": true
+    },
+    {
+      "experiment": "D2_plus_word_bigram",
+      "word_bigram_added": true,
+      "word_bigram_ngram_range": "2-2",
+      "word_bigram_min_df": 2,
+      "word_bigram_weight": 1.0,
+      "word_weight": 1.0,
+      "character_analyzer": "char",
+      "character_ngram_range": "2-2",
+      "character_min_df": 2,
+      "character_weight": 1.25,
+      "classifier": "LinearSVC",
+      "C": 1.0,
+      "class_weight": "balanced",
+      "train_descriptions": 766,
+      "valid_descriptions": 168,
+      "valid_accuracy": 0.8452380952380952,
+      "valid_macro_f1": 0.8293125805625989,
+      "selected": false
+    }
+  ]
+}

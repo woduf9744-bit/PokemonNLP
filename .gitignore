@@ -1,0 +1,51 @@
+# Python environments and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.cache/
+
+# Credentials and editor files
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Datasets stay local; retain folder markers
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Model artifacts stay local; retain instructions
+models/*
+!models/README.md
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.pkl
+*.joblib
+*.onnx
+*.h5
+*.hdf5
+*.npy
+*.npz
+
+# Downloaded archives and run caches
+*.zip
+*.tar
+*.tar.gz
+wandb/
+runs/
+
+# Deliberately track vocab.json, configs, small results, report PDFs.
+
+# Locally trained model binaries and generated prediction files
+models/*.joblib

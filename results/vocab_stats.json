@@ -1,0 +1,21 @@
+{
+  "status": "vocabulary_built_only_not_model_evaluated",
+  "tokenizer": "whitespace",
+  "min_freq": 2,
+  "max_size": null,
+  "fit_split": "train",
+  "train_path": "data\\processed\\train.jsonl",
+  "valid_path": "data\\processed\\valid.jsonl",
+  "train_sentences": 766,
+  "train_tokens": 8837,
+  "train_unique_tokens": 4329,
+  "vocab_size_including_specials": 1497,
+  "special_token_ids": {
+    "<PAD>": 0,
+    "<UNK>": 1
+  },
+  "valid_sentences": 168,
+  "valid_tokens": 1929,
+  "valid_unknown_tokens": 1048,
+  "valid_unknown_token_ratio": 0.543286677034733
+}

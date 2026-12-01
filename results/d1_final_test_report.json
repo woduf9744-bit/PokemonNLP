@@ -1,0 +1,126 @@
+{
+  "status": "final_test_evaluation_completed_no_tuning",
+  "model": "D1_word_char_linearsvc",
+  "model_file": "models\\D_word_char_linearsvc_char2_min_df2_weight_tuned.joblib",
+  "model_settings_from_selected_experiment": {
+    "classifier": "LinearSVC",
+    "C": 1.0,
+    "class_weight": "balanced",
+    "word_feature_weight": 1.0,
+    "character_feature_weight": 1.25,
+    "character_analyzer": "char",
+    "character_ngram_range": [
+      2,
+      2
+    ],
+    "character_min_df": 2,
+    "word_vocabulary_and_idf_fit_on": "train_only",
+    "character_idf_fit_on": "train_only"
+  },
+  "selection_metric_used_before_test": "validation_macro_f1",
+  "selected_validation_accuracy": 0.8690476190476191,
+  "selected_validation_macro_f1": 0.8572368849788206,
+  "train_descriptions": 766,
+  "valid_descriptions": 168,
+  "test_descriptions": 170,
+  "train_species": 120,
+  "valid_species": 26,
+  "test_species": 26,
+  "species_group_overlap": {
+    "train_valid": [],
+    "train_test": [],
+    "valid_test": []
+  },
+  "test_accuracy": 0.6705882352941176,
+  "test_macro_f1": 0.6248227923481976,
+  "test_correct_count": 114,
+  "test_error_count": 56,
+  "test_label_counts": {
+    "물": 83,
+    "불꽃": 31,
+    "전기": 22,
+    "풀": 34
+  },
+  "test_prediction_counts": {
+    "물": 110,
+    "전기": 17,
+    "불꽃": 16,
+    "풀": 27
+  },
+  "label_order": [
+    "불꽃",
+    "물",
+    "풀",
+    "전기"
+  ],
+  "test_confusion_matrix": [
+    [
+      12,
+      16,
+      3,
+      0
+    ],
+    [
+      1,
+      72,
+      7,
+      3
+    ],
+    [
+      2,
+      16,
+      16,
+      0
+    ],
+    [
+      1,
+      6,
+      1,
+      14
+    ]
+  ],
+  "classification_report": {
+    "불꽃": {
+      "precision": 0.75,
+      "recall": 0.3870967741935484,
+      "f1-score": 0.5106382978723404,
+      "support": 31.0
+    },
+    "물": {
+      "precision": 0.6545454545454545,
+      "recall": 0.8674698795180723,
+      "f1-score": 0.7461139896373057,
+      "support": 83.0
+    },
+    "풀": {
+      "precision": 0.5925925925925926,
+      "recall": 0.47058823529411764,
+      "f1-score": 0.5245901639344263,
+      "support": 34.0
+    },
+    "전기": {
+      "precision": 0.8235294117647058,
+      "recall": 0.6363636363636364,
+      "f1-score": 0.717948717948718,
+      "support": 22.0
+    },
+    "accuracy": 0.6705882352941176,
+    "macro avg": {
+      "precision": 0.7051668647256882,
+      "recall": 0.5903796313423436,
+      "f1-score": 0.6248227923481976,
+      "support": 170.0
+    },
+    "weighted avg": {
+      "precision": 0.6814298113779083,
+      "recall": 0.6705882352941176,
+      "f1-score": 0.6552246220151836,
+      "support": 170.0
+    }
+  },
+  "tuning_after_test": false,
+  "saved_predictions": "results\\d1_final_test_predictions.csv",
+  "saved_errors": "results\\d1_final_test_errors.csv",
+  "saved_report": "results\\d1_final_test_report.json",
+  "saved_summary": "results\\d1_final_test_summary.json"
+}

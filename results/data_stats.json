@@ -1,0 +1,78 @@
+{
+  "korean_rows_before_cleaning": 1465,
+  "empty_rows": 0,
+  "repeated_rows_within_species": 361,
+  "cross_species_shared_texts_excluded": 0,
+  "pokeapi_revision": "de6760be38b60a3024f1d9054330ff265f0dc619",
+  "seed": 42,
+  "species": 172,
+  "descriptions": 1104,
+  "splits": {
+    "train": {
+      "species": 120,
+      "descriptions": 766,
+      "by_type": {
+        "불꽃": {
+          "species": 19,
+          "descriptions": 110
+        },
+        "물": {
+          "species": 50,
+          "descriptions": 347
+        },
+        "풀": {
+          "species": 30,
+          "descriptions": 169
+        },
+        "전기": {
+          "species": 21,
+          "descriptions": 140
+        }
+      }
+    },
+    "valid": {
+      "species": 26,
+      "descriptions": 168,
+      "by_type": {
+        "불꽃": {
+          "species": 4,
+          "descriptions": 23
+        },
+        "물": {
+          "species": 11,
+          "descriptions": 86
+        },
+        "풀": {
+          "species": 6,
+          "descriptions": 26
+        },
+        "전기": {
+          "species": 5,
+          "descriptions": 33
+        }
+      }
+    },
+    "test": {
+      "species": 26,
+      "descriptions": 170,
+      "by_type": {
+        "불꽃": {
+          "species": 4,
+          "descriptions": 31
+        },
+        "물": {
+          "species": 11,
+          "descriptions": 83
+        },
+        "풀": {
+          "species": 6,
+          "descriptions": 34
+        },
+        "전기": {
+          "species": 5,
+          "descriptions": 22
+        }
+      }
+    }
+  }
+}
