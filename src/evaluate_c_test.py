@@ -81,7 +81,7 @@ def main() -> None:
     if not args.model.is_file():
         raise FileNotFoundError(
             f"선택한 C 모델 파일이 없습니다: {args.model}\n"
-            "먼저 python -m src.tune_d_char_weight 를 실행했는지 확인하세요."
+            "먼저 python -m src.train_c 를 실행하세요."
         )
 
     config = json.loads(args.config.read_text(encoding="utf-8-sig"))
