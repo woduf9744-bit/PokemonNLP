@@ -1,4 +1,4 @@
-"""Train and evaluate the A/B/C Korean Pokédex type classifiers.
+"""Train A/B and preserve the former Word+Character LogisticRegression run as a legacy experiment.
 
 Run from the project root:
     python -m src.train
@@ -236,7 +236,7 @@ def main() -> None:
         }]
         prediction_table = []
         final_models = {}
-        for kind, name in (("B", "B_word_tfidf"), ("C", "C_word_char_tfidf")):
+        for kind, name in (("B", "B_word_tfidf"), ("C", "C_word_char_logistic_experiment")):
             params = selected[kind]
             model = make_pipeline(kind, vocabulary, params["C"], params["class_weight"], seed)
             model.fit(X_train, y_train)
@@ -308,7 +308,7 @@ def main() -> None:
                     "reason_hypothesis_to_review": guess_error_reason(
                         row["text"], row["label"], predicted),
                 })
-        write_csv(results_dir / "test_errors.csv", errors[:10], [
+        write_csv(results_dir / "test_errors_lr_experiment.csv", errors[:10], [
             "model_selected_by_valid", "id", "group_id", "text", "true_label",
             "predicted_label", "reason_hypothesis_to_review",
         ])
@@ -337,14 +337,14 @@ def main() -> None:
             "model_comparison": comparison,
             "saved_models": [
                 "models/B_word_tfidf.joblib",
-                "models/C_word_char_tfidf.joblib",
+                "models/C_word_char_logistic_experiment.joblib",
                 "models/A_baseline.json",
             ],
             "results": [
                 "results/validation_tuning.csv",
-                "results/model_comparison.csv",
-                "results/test_predictions.csv",
-                "results/test_errors.csv",
+                "results/model_comparison_lr_experiment.csv",
+                "results/test_predictions_lr_experiment.csv",
+                "results/test_errors_lr_experiment.csv",
                 "results/best_params.json",
             ],
         }
