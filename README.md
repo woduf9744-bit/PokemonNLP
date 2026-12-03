@@ -156,7 +156,7 @@ C의 단어 특징·문자 n-gram·LinearSVC 조합은 이러한 선행 연구�
 
 ## 모델 및 비교 실험
 
-최종 문서의 비교 모델은 A, B, C 세 가지입니다. A는 기준선, B는 단어 특징 기반 분류기, C은 단어·문자 특징과 LinearSVC를 결합한 확장 모델입니다.
+최종 문서의 비교 모델은 A, B, C 세 가지입니다. A는 기준선, B는 단어 특징 기반 분류기, C는 단어·문자 특징과 LinearSVC를 결합한 확장 모델입니다.
 
 | 모델 | 구성 | 목적 |
 |---|---|---|
@@ -174,7 +174,7 @@ C의 단어 특징·문자 n-gram·LinearSVC 조합은 이러한 선행 연구�
 | B. Word TF-IDF + LR | 61.76% | 0.5580 |
 | C. Word + Character TF-IDF + LinearSVC | **67.06%** | **0.6248** |
 
-선택한 세 모델 중 C이 Test Accuracy와 Test Macro-F1 모두 가장 높았습니다. C은 B보다 Accuracy가 약 5.30%p, Macro-F1이 약 0.0669 높았습니다. Test 170개 중 114개를 정확히 분류했으며, 이 결과는 Validation에서 선택한 설정을 고정한 뒤 산출했습니다.
+선택한 세 모델 중 C가 Test Accuracy와 Test Macro-F1 모두 가장 높았습니다. C는 B보다 Accuracy가 약 5.30%p, Macro-F1이 약 0.0669 높았습니다. Test 170개 중 114개를 정확히 분류했으며, 이 결과는 Validation에서 선택한 설정을 고정한 뒤 산출했습니다.
 
 ### C Validation 하이퍼파라미터 선택
 
@@ -276,6 +276,8 @@ python -m src.tune_d_species_weight
 python -m src.tune_d_class_weight
 python -m src.evaluate_d1_test
 ```
+
+스크립트 파일명에는 이전 실험 표기인 `d1`이 남아 있지만, 과제 제출 문서에서는 해당 모델을 C로 표기합니다.
 
 ### 새로운 입력 예측
 
