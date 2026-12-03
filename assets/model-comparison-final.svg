@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="title desc">
   <title id="title">PokemonNLP final model comparison</title>
-  <desc id="desc">Test Accuracy and Macro-F1 for A Majority Baseline, B Word TF-IDF Logistic Regression, and D1 Word and Character TF-IDF LinearSVC.</desc>
+  <desc id="desc">Test Accuracy and Macro-F1 for A Majority Baseline, B Word TF-IDF Logistic Regression, and C Word and Character TF-IDF LinearSVC.</desc>
   <style>
     text { font-family: Arial, 'Malgun Gothic', sans-serif; fill: #1f2937; }
     .small { font-size: 17px; fill: #4b5563; }
@@ -27,7 +27,7 @@
   <g class="label" text-anchor="end">
     <text x="290" y="157">A · 기준선</text>
     <text x="290" y="247">B · 단어 TF-IDF</text>
-    <text x="290" y="337">D1 · 단어+문자 TF-IDF + LinearSVC</text>
+    <text x="290" y="337">C · 단어+문자 TF-IDF + LinearSVC</text>
   </g>
   <g>
     <rect x="310" y="125" width="488.2" height="24" rx="3" fill="#2678b8"/><text x="808" y="143" class="value">48.82</text>
