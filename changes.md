@@ -21,11 +21,12 @@
 ### 모델 및 평가
 - A: Train 다수 클래스 예측 기준선을 구현했습니다.
 - B: 단어 TF-IDF + Logistic Regression 모델을 구현했습니다.
-- C: 단어·글자 TF-IDF + Logistic Regression 모델을 구현했습니다.
-- D1: 단어·글자 TF-IDF + LinearSVC 추가 실험을 구현했습니다.
+- 이전 C 실험: 단어·글자 TF-IDF + Logistic Regression을 추가 실험으로 보존했습니다.
+- 최종 C: 단어·글자 TF-IDF + LinearSVC를 공식 모델로 정리했습니다. 기존 D1 모델을 C로 이름만 바꾼 것이 아니라, 학습 스크립트·모델 파일 경로·예측 경로·평가 결과 파일명을 함께 분리했습니다.
 - Validation 결과로 설정을 선택하고, 선택 이후 Test를 최종 평가에 사용했습니다.
 - Accuracy, Macro-F1, 클래스별 분류 결과와 혼동행렬, 예측·오류 CSV를 저장하도록 구성했습니다.
-- 새로운 문장 입력을 받아 저장된 B/C 모델로 예측하는 기능을 구현했습니다.
+- `src.train_c`에서 Train 기반 TF-IDF 학습과 Validation 설정 선택을 수행하고, `src.evaluate_c_test`에서 고정된 C 모델의 Test 평가를 수행하도록 분리했습니다.
+- `src.predict`에서 C 선택 시 LinearSVC 모델 파일을 불러오도록 수정했습니다. 이전 Logistic Regression 예측 결과는 별도 legacy 파일로 보존했습니다.
 
 ## 2. 실행 결과 및 제출 전 확인
 
@@ -33,16 +34,19 @@
 - 데이터 분할 통계: `results/data_stats.json`
 - 어휘 및 OOV 통계: `results/vocab_stats.json`
 - 토큰화 예시: `results/tokenization_examples.json`
-- 모델 비교: `results/model_comparison.csv`
-- D1 최종 Test 예측 및 오답: `results/d1_final_test_predictions.csv`, `results/d1_final_test_errors.csv`
-- 새 입력 예측: `results/demo_predictions.csv`
+- 공식 A/B/C 모델 비교: `results/model_comparison.csv` (C는 LinearSVC)
+- 이전 Logistic Regression 비교: `results/model_comparison_lr_experiment.csv`
+- C 최종 Test 예측 및 오답: `results/c_final_test_predictions.csv`, `results/c_final_test_errors.csv`
+- 이전 Logistic Regression 데모: `results/demo_predictions_legacy_logistic.csv`
+- C 데모: `python -m src.predict --model C --input configs/demo_texts.json` 실행 후 `results/demo_predictions.csv` 생성
 
 실행 및 검토 여부:
 - [x] 전처리 결과와 데이터 분할 통계 파일 생성 확인
 - [x] Train 기반 어휘 및 Validation OOV 통계 파일 생성 확인
-- [x] A/B/C 비교 결과 파일 생성 확인
-- [x] D1 Validation 실험 및 최종 Test 결과 파일 생성 확인
-- [x] 새 입력 5개 예측 결과 파일 생성 확인
+- [x] A/B 및 이전 Logistic Regression 실험 결과 분리
+- [x] 최종 LinearSVC 결과를 C 명칭으로 별도 정리
+- [ ] 새 환경에서 `python -m src.train_c` 및 `python -m src.evaluate_c_test` 재실행 검증
+- [ ] C 모델을 이용한 신규 입력 5개 예측 재생성 및 결과 확인
 - [ ] Test 오답 중 최소 10개를 원문·정답·예측과 함께 직접 읽고, 각 사례의 원인 설명을 검토
 - [ ] 새 환경에서 README의 설치·전체 실행 명령을 처음부터 끝까지 재검증
 

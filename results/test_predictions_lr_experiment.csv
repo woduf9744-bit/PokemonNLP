@@ -1,4 +1,4 @@
-﻿id,group_id,text,true_label,A_prediction,B_prediction,C_prediction
+﻿id,group_id,text,true_label,A_prediction,B_prediction,C_logistic_experiment_prediction
 99-1,99,단단한 집게는 1만 마력의 파워를 지녔지만 너무 커서 움직임이 둔하다.,물,물,물,물
 99-2,99,볼품없이 크게 자라난 집게를 기세 좋게 들고 걷다 보면 밸런스가 무너져 뒤뚱거리게 된다.,물,물,물,물
 99-3,99,큰 집게는 뛰어난 파괴력을 지녔지만 너무 무거워서 싸우지 않을 때는 거추장스럽다.,물,물,물,물

@@ -1,4 +1,4 @@
-"""Predict types for hand-written descriptions using a saved B or C model.
+"""Predict types for hand-written descriptions using B LogisticRegression or C LinearSVC.
 
 Examples:
     python -m src.predict --model C --text "몸속에 전기를 모아 둔다."
@@ -45,10 +45,10 @@ def main() -> None:
         texts = [text.strip() for text in args.text] if args.text else load_texts(args.input)
         if any(not text for text in texts):
             raise ValueError("빈 설명은 예측할 수 없습니다.")
-        model_name = "B_word_tfidf" if args.model == "B" else "C_word_char_tfidf"
+        model_name = "B_word_tfidf" if args.model == "B" else "C_word_char_linearsvc"
         model_path = Path("models") / f"{model_name}.joblib"
         if not model_path.is_file():
-            raise FileNotFoundError(f"저장된 모델이 없습니다: {model_path}\n먼저 python -m src.train 을 실행하세요.")
+            raise FileNotFoundError(f"저장된 모델이 없습니다: {model_path}\n먼저 B는 python -m src.train, C는 python -m src.train_c 를 실행하세요.")
         model = joblib.load(model_path)
         predictions = model.predict(texts).tolist()
         rows = [{"model": args.model, "text": text, "predicted_type": pred}

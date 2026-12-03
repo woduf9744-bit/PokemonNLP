@@ -31,7 +31,7 @@ PokemonNLP는 포켓몬의 한국어 도감 설명을 입력받아 불꽃·물·
 | NLP 태스크 | 한국어 문장 단일 레이블 분류 |
 | 입력 | 포켓몬 한국어 도감 설명 |
 | 출력 | 불꽃 / 물 / 풀 / 전기 |
-| 데이터 출처 | 한국어 포켓몬 도감 설명이 포함된 CSV 자료 |
+| 데이터 출처 | [PokéAPI CSV](https://github.com/PokeAPI/pokeapi/tree/de6760be38b60a3024f1d9054330ff265f0dc619/data/v2/csv) (고정 revision) |
 | 데이터 분할 단위 | 포켓몬 종(`group_id`) |
 | 난수 시드 | `42` |
 | 평가 지표 | Accuracy, Macro-F1 |
@@ -139,7 +139,9 @@ OOV = \frac{1,048}{1,929} \times 100 \approx 54.33\%
 
 - **A:** Train 최빈 타입을 예측하는 Majority Baseline
 - **B:** 단어 TF-IDF + Logistic Regression
-- **C:** 단어 + 글자 TF-IDF + LinearSVC (Validation 기반 하이퍼파라미터 선택)
+- **C:** 단어 + 글자 TF-IDF + LinearSVC (Train/Validation으로 선택한 최종 모델)
+
+기존 실험 과정에서 Word + Character TF-IDF + Logistic Regression을 C로 부른 기록이 남아 있습니다. 현재 제출 기준의 공식 C는 LinearSVC이며, 이전 Logistic Regression 결과는 `*_lr_experiment` 또는 `*_legacy_logistic` 파일로 분리했습니다.
 
 ## 관련 연구
 
@@ -168,11 +170,11 @@ C의 단어 특징·문자 n-gram·LinearSVC 조합은 이러한 선행 연구�
 
 <p align="center"><img src="assets/model-comparison-final.svg" width="100%" alt="A, B, C 모델의 Test Accuracy와 Macro-F1 비교"></p>
 
-| 모델 | Test Accuracy | Test Macro-F1 |
-|---|---:|---:|
-| A. Majority Baseline | 48.82% | 0.1640 |
-| B. Word TF-IDF + LR | 61.76% | 0.5580 |
-| C. Word + Character TF-IDF + LinearSVC | **67.06%** | **0.6248** |
+| 모델 | Validation Accuracy | Validation Macro-F1 | Test Accuracy | Test Macro-F1 |
+|---|---:|---:|---:|---:|
+| A. Majority Baseline | 51.19% | 0.1693 | 48.82% | 0.1640 |
+| B. Word TF-IDF + Logistic Regression | 71.43% | 0.6790 | 61.76% | 0.5580 |
+| C. Word + Character TF-IDF + LinearSVC | **86.90%** | **0.8572** | **67.06%** | **0.6248** |
 
 선택한 세 모델 중 C가 Test Accuracy와 Test Macro-F1 모두 가장 높았습니다. C는 B보다 Accuracy가 약 5.30%p, Macro-F1이 약 0.0669 높았습니다. Test 170개 중 114개를 정확히 분류했으며, 이 결과는 Validation에서 선택한 설정을 고정한 뒤 산출했습니다.
 
@@ -180,16 +182,16 @@ C의 단어 특징·문자 n-gram·LinearSVC 조합은 이러한 선행 연구�
 
 C의 설정은 Test가 아닌 Validation 결과를 기준으로 선택했습니다.
 
-| 실험 요소 | 후보 | 선택값 | 선택 시 Validation Accuracy | Validation Macro-F1 |
-|---|---|---|---:|---:|
-| LinearSVC `C` | 0.1, 1, 3, 10, 30, 100 | 1.0 | 82.74% | 0.8074 |
-| 글자 n-gram | (2,2), (2,3), (2,4) | (2,2) | 84.52% | 0.8311 |
-| 글자 `min_df` | 1, 2, 3, 5 | 2 | 85.71% | 0.8445 |
-| 글자 특징 가중치 | 0.5, 0.75, 1.0, 1.25, 1.5 | 1.25 | 86.90% | 0.8572 |
-| 글자 분석기 | `char`, `char_wb` | `char` | 86.90% | 0.8572 |
-| Word Bigram | 미사용 / 사용 | 미사용 | 86.90% | 0.8572 |
-| 종별 sample weight | α=0, 0.5, 1.0 | α=0 | 86.90% | 0.8572 |
-| 타입별 가중치 | β=0, 0.5, 1.0 | β=1.0 (`balanced`) | 86.90% | 0.8572 |
+| 변경 요소 | 후보 및 선택 결과 | 선택 Validation Macro-F1 |
+|---|---|---:|
+| 분류기 / C | LinearSVC, C=1.0 (C≥1 후보는 동률) | 0.8074 |
+| 문자 n-gram | (2,2) 선택 | 0.8311 |
+| 문자 `min_df` | 2 선택 | 0.8445 |
+| 문자 특징 가중치 | 1.25 선택 | 0.8572 |
+| 문자 분석기 | `char` 선택 (`char_wb`보다 높음) | 0.8572 |
+| Word Bigram | 미사용 선택 (추가 시 0.8293) | 0.8572 |
+| 종별 sample weight | 미적용 선택 (α=0) | 0.8572 |
+| class weight | `balanced` 선택 (β=1) | 0.8572 |
 
 일부 후보는 성능을 높이지 못했습니다. 후보별 전체 결과는 각 실험 CSV에서 확인할 수 있습니다.
 
@@ -223,21 +225,27 @@ C 최종 Test 결과는 170개 중 114개를 맞혔고 56개를 틀렸습니다.
 
 위 원인은 문장과 모델 특징 점수를 바탕으로 한 해석이며, 특정 단어가 오분류의 유일한 원인이라고 단정하지 않습니다.
 
-상세 오분류 10개: [`results/error_analysis_10.md`](results/error_analysis_10.md)
+상세 오분류 10개: [`results/error_analysis_10.md`](results/error_analysis_10.md) · 전체 결과: [`results/c_final_test_errors.csv`](results/c_final_test_errors.csv)
 
 ## 새로운 입력 예측
 
-기존 Train, Validation, Test에 포함되지 않은 새로운 문장 5개를 사용해 기능을 시연했습니다. 아래는 저장된 데모 예측 결과이며, 공식 Test 성능 비교와는 별도로 제시합니다.
+새로운 한국어 문장을 입력하면 저장된 모델로 타입을 예측할 수 있습니다. 보고서에서는 Train, Validation, Test에 포함되지 않은 문장 5개를 별도로 예측했으며, 이 결과는 Test 성능 계산에 포함하지 않았습니다. 공식 C는 LinearSVC 모델 파일 `models/C_word_char_linearsvc.joblib`을 불러옵니다.
 
-| 번호 | 새 입력 문장 | 예측 결과 |
-|---|---|---|
-| 1 | 몸속에 불꽃을 모아 두었다가 위급할 때 한꺼번에 방출한다. | 불꽃 |
-| 2 | 꼬리 끝에서 꺼지지 않는 작은 불꽃을 피우며 밤길을 밝힌다. | 불꽃 |
-| 3 | 등에 자라는 잎은 햇빛을 받으면 더욱 싱싱해지고 향기를 내뿜는다. | 풀 |
-| 4 | 몸속에 물을 저장하는 주머니가 있어 오랜 시간 비가 오지 않아도 버틴다. | 물 |
-| 5 | 주변의 온도와 습도에 따라 몸의 무늬와 움직임이 달라진다. | 물 |
+```powershell
+python -m src.predict --model C --input configs/demo_texts.json
+```
 
-입력 문장은 `configs/demo_texts.json`, 예측 결과는 `results/demo_predictions.csv`에서 확인할 수 있습니다. 이 결과는 기능 시연이며 Test 점수에 포함하지 않았습니다.
+실행 결과는 `results/demo_predictions.csv`에 저장됩니다. 보고서에 기록된 새 문장 5개의 예측은 다음과 같습니다.
+
+| 새 입력 문장의 핵심 내용 | 예측 |
+|---|---|
+| 몸속에 불꽃을 모아 위급할 때 방출 | 불꽃 |
+| 꼬리 끝의 작은 불꽃으로 밤길을 밝힘 | 불꽃 |
+| 등의 잎이 햇빛을 받고 향기를 냄 | 풀 |
+| 몸속 주머니에 물을 저장 | 물 |
+| 온도·습도에 따라 무늬와 움직임이 변함 | 물 |
+
+이 예측은 기능 확인용이며 Test 성능 계산에는 포함하지 않습니다. 이전 Logistic Regression 모델의 예측 기록은 [`results/demo_predictions_legacy_logistic.csv`](results/demo_predictions_legacy_logistic.csv)에 별도로 보존했습니다.
 
 ## 설치 및 실행
 
@@ -256,32 +264,32 @@ python -m src.preprocess
 python -m src.build_vocab
 ```
 
-### 기본 모델 학습 및 평가
+### A/B 기준 실험 및 이전 Logistic Regression 기록
 
 ```powershell
 python -m src.train
 ```
 
-### C 추가 실험 및 최종 평가
+이 명령은 A/B 기준 결과와 이전 Word + Character Logistic Regression 실험을 생성합니다. 결과는 `model_comparison_lr_experiment.csv` 등에 저장되며 공식 C 비교표를 덮어쓰지 않습니다.
+
+### 공식 C 모델 학습 및 최종 평가
 
 ```powershell
-python -m src.train_d
-python -m src.tune_d
-python -m src.tune_d_char_range
-python -m src.tune_d_char_min_df
-python -m src.tune_d_char_weight
-python -m src.tune_d_char_analyzer
-python -m src.tune_d_word_bigram
-python -m src.tune_d_species_weight
-python -m src.tune_d_class_weight
-python -m src.evaluate_d1_test
+python -m src.train_c
+python -m src.evaluate_c_test
 ```
 
-스크립트 파일명에는 이전 실험 표기인 `d1`이 남아 있지만, 과제 제출 문서에서는 해당 모델을 C로 표기합니다.
+- `train_c.py`: Train 데이터로 Word/Character TF-IDF와 LinearSVC를 학습하고 Validation Macro-F1 기준으로 문자 특징 가중치를 선택합니다. Test는 읽지 않습니다.
+- `evaluate_c_test.py`: 저장된 C 모델을 불러와 고정 Test에서 한 번 평가합니다. 결과는 `c_final_test_*.csv/json`과 공식 `model_comparison.csv`에 저장됩니다.
+- 과거 실험 스크립트 `tune_d*.py`, `evaluate_d1_test.py`는 실험 이력을 위해 저장소에 남겨 두었습니다. 제출 및 재현의 기본 경로는 위의 C 전용 스크립트입니다.
 
 ### 새로운 입력 예측
 
-새 입력 예측 결과는 `results/demo_predictions.csv`에 저장되어 있습니다. 현재 README에 표시한 5개 문장은 기능 시연용이며, Test 평가 점수에는 포함하지 않았습니다. C의 공식 최종 Test 평가는 `python -m src.evaluate_d1_test` 명령으로 수행합니다.
+```powershell
+python -m src.predict --model C --input configs/demo_texts.json
+```
+
+결과는 `results/demo_predictions.csv`에 저장됩니다. 이 예측은 기능 시연용이며 공식 Test 성능에는 포함하지 않습니다.
 
 **평가 원칙:** Train은 학습, Validation은 설정 선택, Test는 최종 평가에 사용합니다. Test 결과를 확인한 뒤 설정을 변경하지 않습니다.
 
@@ -290,10 +298,10 @@ python -m src.evaluate_d1_test
 ```text
 PokemonNLP/
 ├── assets/
-│   ├── project-purpose.png
+│   ├── pokemonnlp-banner.png
 │   ├── data-split.png
 │   ├── nlp-pipeline.png
-│   └── model-comparison.png
+│   └── model-comparison-final.svg
 ├── configs/
 │   ├── config.json
 │   └── demo_texts.json
@@ -303,20 +311,22 @@ PokemonNLP/
 │   ├── data_stats.json
 │   ├── vocab_stats.json
 │   ├── tokenization_examples.json
-│   ├── model_comparison.csv
-│   ├── demo_predictions.csv
-│   ├── d1_final_test_predictions.csv
-│   ├── d1_final_test_errors.csv
+│   ├── model_comparison.csv           # 공식 A/B/C 비교 (C=LinearSVC)
+│   ├── model_comparison_lr_experiment.csv
+│   ├── demo_predictions.csv           # C 모델 실행 후 생성
+│   ├── demo_predictions_legacy_logistic.csv
+│   ├── c_final_test_predictions.csv
+│   ├── c_final_test_errors.csv
 │   └── error_analysis_10.md
 ├── src/
 │   ├── preprocess.py
 │   ├── build_vocab.py
 │   ├── tokenization.py
-│   ├── train.py
+│   ├── train.py                 # A/B 및 이전 LR 실험
 │   ├── predict.py
-│   ├── train_d.py
-│   ├── tune_d*.py
-│   └── evaluate_d1_test.py
+│   ├── train_c.py
+│   ├── evaluate_c_test.py
+│   └── tune_d*.py                 # 이전 D1 실험 기록
 ├── vocab.json
 ├── requirements.txt
 ├── changes.md
@@ -326,12 +336,10 @@ PokemonNLP/
 ## 한계 및 참고 자료
 
 ### 한계
-1. **클래스 불균형:** Test에서 물 타입은 83개, 전기 타입은 22개입니다. Accuracy뿐 아니라 Macro-F1과 클래스별 Recall을 함께 확인했습니다.
-2. **OOV 비율:** Validation OOV 비율은 54.33%입니다. 공백 토큰화와 `min_freq=2` 설정으로 학습 어휘에 없는 토큰이 발생합니다.
-3. **한국어 형태 변화:** 공백 토큰화는 조사와 어미가 붙은 표현을 별도 토큰으로 처리할 수 있습니다.
-4. **문맥 정보의 한계:** TF-IDF는 단어와 글자 조각의 통계적 특징을 사용하므로 문장 전체의 의미와 문맥을 깊게 이해하지는 못합니다.
-5. **평가 데이터 규모:** Test는 26종, 170개 설명으로 구성되어 있어 더 넓은 데이터에 일반화할 때 주의가 필요합니다.
-6. **진화 계열 분할:** 종 단위로 분할했지만 진화 관계에 있는 종 전체를 하나의 그룹으로 묶어 분할한 것은 아닙니다.
+1. **데이터 규모와 분포:** 전체 설명은 1,104개이며 Test 타입별 개수도 물 83개, 전기 22개로 차이가 있습니다. Accuracy만으로 타입별 성능을 판단하지 않고 Macro-F1과 클래스별 Recall을 함께 확인해야 합니다.
+2. **OOV와 형태 변화:** Validation OOV 비율 54.33%는 공백 토큰화와 `min_freq=2`의 한계를 보여줍니다. 형태소 분석, 서브워드 또는 문자 특징의 추가 비교가 개선 방향입니다.
+3. **문맥 이해 부족:** TF-IDF는 단어·문자 조각의 통계적 중요도를 반영하지만 문장 내 의미 관계나 단서 간 부정·조건 관계를 직접 이해하지 못합니다.
+4. **Validation 선택의 한계:** 여러 설정을 Validation으로 비교했기 때문에 해당 점수가 Test에서도 그대로 나오지는 않을 수 있습니다. 실제로 C의 Validation 점수와 Test 점수 사이에 차이가 있었습니다.
 
 ### 관련 논문
 1. Sebastiani, F. (2002). *Machine Learning in Automated Text Categorization*. ACM Computing Surveys, 34(1), 1–47. https://doi.org/10.1145/505282.505283
@@ -345,5 +353,7 @@ PokemonNLP/
 - [LogisticRegression](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html)
 - [LinearSVC](https://scikit-learn.org/stable/modules/generated/sklearn.svm.LinearSVC.html)
 - [joblib](https://joblib.readthedocs.io/)
+
+보고서에 기록한 실행 환경은 Python 3.13.5입니다. 원본 CSV와 모델 바이너리는 저장소에 포함하지 않았습니다. 따라서 새 환경에서 결과를 재현하려면 원본 데이터와 모델을 생성하는 실행 절차를 따라야 합니다.
 
 이 저장소는 자연어처리 과제 프로젝트를 정리한 자료입니다.
