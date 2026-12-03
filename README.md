@@ -170,11 +170,11 @@ C의 단어 특징·문자 n-gram·LinearSVC 조합은 이러한 선행 연구�
 
 <p align="center"><img src="assets/model-comparison-final.svg" width="100%" alt="A, B, C 모델의 Test Accuracy와 Macro-F1 비교"></p>
 
-| 모델 | Test Accuracy | Test Macro-F1 |
-|---|---:|---:|
-| A. Majority Baseline | 48.82% | 0.1640 |
-| B. Word TF-IDF + LR | 61.76% | 0.5580 |
-| C. Word + Character TF-IDF + LinearSVC | **67.06%** | **0.6248** |
+| 모델 | Validation Accuracy | Validation Macro-F1 | Test Accuracy | Test Macro-F1 |
+|---|---:|---:|---:|---:|
+| A. Majority Baseline | 51.19% | 0.1693 | 48.82% | 0.1640 |
+| B. Word TF-IDF + Logistic Regression | 71.43% | 0.6790 | 61.76% | 0.5580 |
+| C. Word + Character TF-IDF + LinearSVC | **86.90%** | **0.8572** | **67.06%** | **0.6248** |
 
 선택한 세 모델 중 C가 Test Accuracy와 Test Macro-F1 모두 가장 높았습니다. C는 B보다 Accuracy가 약 5.30%p, Macro-F1이 약 0.0669 높았습니다. Test 170개 중 114개를 정확히 분류했으며, 이 결과는 Validation에서 선택한 설정을 고정한 뒤 산출했습니다.
 
@@ -182,16 +182,16 @@ C의 단어 특징·문자 n-gram·LinearSVC 조합은 이러한 선행 연구�
 
 C의 설정은 Test가 아닌 Validation 결과를 기준으로 선택했습니다.
 
-| 실험 요소 | 후보 | 선택값 | 선택 시 Validation Accuracy | Validation Macro-F1 |
-|---|---|---|---:|---:|
-| LinearSVC `C` | 0.1, 1, 3, 10, 30, 100 | 1.0 | 82.74% | 0.8074 |
-| 글자 n-gram | (2,2), (2,3), (2,4) | (2,2) | 84.52% | 0.8311 |
-| 글자 `min_df` | 1, 2, 3, 5 | 2 | 85.71% | 0.8445 |
-| 글자 특징 가중치 | 0.5, 0.75, 1.0, 1.25, 1.5 | 1.25 | 86.90% | 0.8572 |
-| 글자 분석기 | `char`, `char_wb` | `char` | 86.90% | 0.8572 |
-| Word Bigram | 미사용 / 사용 | 미사용 | 86.90% | 0.8572 |
-| 종별 sample weight | α=0, 0.5, 1.0 | α=0 | 86.90% | 0.8572 |
-| 타입별 가중치 | β=0, 0.5, 1.0 | β=1.0 (`balanced`) | 86.90% | 0.8572 |
+| 변경 요소 | 후보 및 선택 결과 | 선택 Validation Macro-F1 |
+|---|---|---:|
+| 분류기 / C | LinearSVC, C=1.0 (C≥1 후보는 동률) | 0.8074 |
+| 문자 n-gram | (2,2) 선택 | 0.8311 |
+| 문자 `min_df` | 2 선택 | 0.8445 |
+| 문자 특징 가중치 | 1.25 선택 | 0.8572 |
+| 문자 분석기 | `char` 선택 (`char_wb`보다 높음) | 0.8572 |
+| Word Bigram | 미사용 선택 (추가 시 0.8293) | 0.8572 |
+| 종별 sample weight | 미적용 선택 (α=0) | 0.8572 |
+| class weight | `balanced` 선택 (β=1) | 0.8572 |
 
 일부 후보는 성능을 높이지 못했습니다. 후보별 전체 결과는 각 실험 CSV에서 확인할 수 있습니다.
 
@@ -229,13 +229,23 @@ C 최종 Test 결과는 170개 중 114개를 맞혔고 56개를 틀렸습니다.
 
 ## 새로운 입력 예측
 
-새로운 한국어 문장을 입력하면 저장된 모델로 타입을 예측할 수 있습니다. 공식 C는 LinearSVC 모델 파일 `models/C_word_char_linearsvc.joblib`을 불러옵니다. 예측 문장은 공식 Test 데이터와 별도로 취급하며, 성능 평가에 포함하지 않습니다.
+새로운 한국어 문장을 입력하면 저장된 모델로 타입을 예측할 수 있습니다. 보고서에서는 Train, Validation, Test에 포함되지 않은 문장 5개를 별도로 예측했으며, 이 결과는 Test 성능 계산에 포함하지 않았습니다. 공식 C는 LinearSVC 모델 파일 `models/C_word_char_linearsvc.joblib`을 불러옵니다.
 
 ```powershell
 python -m src.predict --model C --input configs/demo_texts.json
 ```
 
-실행 결과는 `results/demo_predictions.csv`에 저장됩니다. 이 파일은 C 모델을 새로 학습한 뒤 위 명령을 실행하면 생성됩니다. 이전 Logistic Regression 모델로 만든 예측은 [`results/demo_predictions_legacy_logistic.csv`](results/demo_predictions_legacy_logistic.csv)에 별도로 보존했습니다.
+실행 결과는 `results/demo_predictions.csv`에 저장됩니다. 보고서에 기록된 새 문장 5개의 예측은 다음과 같습니다.
+
+| 새 입력 문장의 핵심 내용 | 예측 |
+|---|---|
+| 몸속에 불꽃을 모아 위급할 때 방출 | 불꽃 |
+| 꼬리 끝의 작은 불꽃으로 밤길을 밝힘 | 불꽃 |
+| 등의 잎이 햇빛을 받고 향기를 냄 | 풀 |
+| 몸속 주머니에 물을 저장 | 물 |
+| 온도·습도에 따라 무늬와 움직임이 변함 | 물 |
+
+이 예측은 기능 확인용이며 Test 성능 계산에는 포함하지 않습니다. 이전 Logistic Regression 모델의 예측 기록은 [`results/demo_predictions_legacy_logistic.csv`](results/demo_predictions_legacy_logistic.csv)에 별도로 보존했습니다.
 
 ## 설치 및 실행
 
@@ -326,12 +336,10 @@ PokemonNLP/
 ## 한계 및 참고 자료
 
 ### 한계
-1. **클래스 불균형:** Test에서 물 타입은 83개, 전기 타입은 22개입니다. Accuracy뿐 아니라 Macro-F1과 클래스별 Recall을 함께 확인했습니다.
-2. **OOV 비율:** Validation OOV 비율은 54.33%입니다. 공백 토큰화와 `min_freq=2` 설정으로 학습 어휘에 없는 토큰이 발생합니다.
-3. **한국어 형태 변화:** 공백 토큰화는 조사와 어미가 붙은 표현을 별도 토큰으로 처리할 수 있습니다.
-4. **문맥 정보의 한계:** TF-IDF는 단어와 글자 조각의 통계적 특징을 사용하므로 문장 전체의 의미와 문맥을 깊게 이해하지는 못합니다.
-5. **평가 데이터 규모:** Test는 26종, 170개 설명으로 구성되어 있어 더 넓은 데이터에 일반화할 때 주의가 필요합니다.
-6. **진화 계열 분할:** 종 단위로 분할했지만 진화 관계에 있는 종 전체를 하나의 그룹으로 묶어 분할한 것은 아닙니다.
+1. **데이터 규모와 분포:** 전체 설명은 1,104개이며 Test 타입별 개수도 물 83개, 전기 22개로 차이가 있습니다. Accuracy만으로 타입별 성능을 판단하지 않고 Macro-F1과 클래스별 Recall을 함께 확인해야 합니다.
+2. **OOV와 형태 변화:** Validation OOV 비율 54.33%는 공백 토큰화와 `min_freq=2`의 한계를 보여줍니다. 형태소 분석, 서브워드 또는 문자 특징의 추가 비교가 개선 방향입니다.
+3. **문맥 이해 부족:** TF-IDF는 단어·문자 조각의 통계적 중요도를 반영하지만 문장 내 의미 관계나 단서 간 부정·조건 관계를 직접 이해하지 못합니다.
+4. **Validation 선택의 한계:** 여러 설정을 Validation으로 비교했기 때문에 해당 점수가 Test에서도 그대로 나오지는 않을 수 있습니다. 실제로 C의 Validation 점수와 Test 점수 사이에 차이가 있었습니다.
 
 ### 관련 논문
 1. Sebastiani, F. (2002). *Machine Learning in Automated Text Categorization*. ACM Computing Surveys, 34(1), 1–47. https://doi.org/10.1145/505282.505283
@@ -345,5 +353,7 @@ PokemonNLP/
 - [LogisticRegression](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html)
 - [LinearSVC](https://scikit-learn.org/stable/modules/generated/sklearn.svm.LinearSVC.html)
 - [joblib](https://joblib.readthedocs.io/)
+
+보고서에 기록한 실행 환경은 Python 3.13.5입니다. 원본 CSV와 모델 바이너리는 저장소에 포함하지 않았습니다. 따라서 새 환경에서 결과를 재현하려면 원본 데이터와 모델을 생성하는 실행 절차를 따라야 합니다.
 
 이 저장소는 자연어처리 과제 프로젝트를 정리한 자료입니다.
