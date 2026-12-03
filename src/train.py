@@ -1,4 +1,4 @@
-"""Train A/B and preserve the former Word+Character LogisticRegression run as a legacy experiment.
+"""Train and evaluate the official A/B/C LogisticRegression comparison.
 
 Run from the project root:
     python -m src.train
@@ -236,7 +236,7 @@ def main() -> None:
         }]
         prediction_table = []
         final_models = {}
-        for kind, name in (("B", "B_word_tfidf"), ("C", "C_word_char_logistic_experiment")):
+        for kind, name in (("B", "B_word_tfidf"), ("C", "C_word_char_tfidf")):
             params = selected[kind]
             model = make_pipeline(kind, vocabulary, params["C"], params["class_weight"], seed)
             model.fit(X_train, y_train)
@@ -259,11 +259,12 @@ def main() -> None:
                     "group_id": row.get("group_id", ""),
                     "text": row["text"],
                     "true_label": row["label"],
-                    f"{kind}_logistic_experiment_prediction": predicted,
+                    f"{kind}_prediction": predicted,
                 })
             report = classification_report(y_test, y_pred, labels=LABEL_ORDER,
                                             output_dict=True, zero_division=0)
-            (results_dir / f"{kind.lower()}_logistic_experiment_classification_report.json").write_text(
+            report_name = "c_final_test_report.json" if kind == "C" else "b_final_test_report.json"
+            (results_dir / report_name).write_text(
                 json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
         # Include A/B/C predictions in one row per held-out description.
@@ -278,10 +279,28 @@ def main() -> None:
                 "true_label": row["label"],
                 "A_prediction": pa,
                 "B_prediction": pb,
-                "C_logistic_experiment_prediction": pc,
+                "C_prediction": pc,
             })
-        write_csv(results_dir / "model_comparison_lr_experiment.csv", comparison)
-        write_csv(results_dir / "test_predictions_lr_experiment.csv", all_predictions)
+        write_csv(results_dir / "model_comparison.csv", comparison)
+        write_csv(results_dir / "test_predictions.csv", all_predictions)
+
+        # Store the official C predictions and all C errors separately.
+        c_final_predictions = []
+        c_final_errors = []
+        for row, predicted in zip(test_rows, c_pred):
+            item = {
+                "id": row.get("id", ""),
+                "group_id": row.get("group_id", ""),
+                "text": row["text"],
+                "true_label": row["label"],
+                "predicted_label": predicted,
+                "correct": row["label"] == predicted,
+            }
+            c_final_predictions.append(item)
+            if not item["correct"]:
+                c_final_errors.append(item)
+        write_csv(results_dir / "c_final_test_predictions.csv", c_final_predictions)
+        write_csv(results_dir / "c_final_test_errors.csv", c_final_errors)
 
         # Error analysis is generated for the model with the highest validation macro-F1.
         validation_winner = max(
@@ -308,7 +327,7 @@ def main() -> None:
                     "reason_hypothesis_to_review": guess_error_reason(
                         row["text"], row["label"], predicted),
                 })
-        write_csv(results_dir / "test_errors_lr_experiment.csv", errors[:10], [
+        write_csv(results_dir / "test_errors.csv", errors[:10], [
             "model_selected_by_valid", "id", "group_id", "text", "true_label",
             "predicted_label", "reason_hypothesis_to_review",
         ])
@@ -337,14 +356,17 @@ def main() -> None:
             "model_comparison": comparison,
             "saved_models": [
                 "models/B_word_tfidf.joblib",
-                "models/C_word_char_logistic_experiment.joblib",
+                "models/C_word_char_tfidf.joblib",
                 "models/A_baseline.json",
             ],
             "results": [
                 "results/validation_tuning.csv",
-                "results/model_comparison_lr_experiment.csv",
-                "results/test_predictions_lr_experiment.csv",
-                "results/test_errors_lr_experiment.csv",
+                "results/model_comparison.csv",
+                "results/test_predictions.csv",
+                "results/test_errors.csv",
+                "results/c_final_test_predictions.csv",
+                "results/c_final_test_errors.csv",
+                "results/c_final_test_report.json",
                 "results/best_params.json",
             ],
         }
