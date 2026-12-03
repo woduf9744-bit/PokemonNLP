@@ -259,11 +259,11 @@ def main() -> None:
                     "group_id": row.get("group_id", ""),
                     "text": row["text"],
                     "true_label": row["label"],
-                    f"{kind}_prediction": predicted,
+                    f"{kind}_logistic_experiment_prediction": predicted,
                 })
             report = classification_report(y_test, y_pred, labels=LABEL_ORDER,
                                             output_dict=True, zero_division=0)
-            (results_dir / f"{kind.lower()}_classification_report.json").write_text(
+            (results_dir / f"{kind.lower()}_logistic_experiment_classification_report.json").write_text(
                 json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
         # Include A/B/C predictions in one row per held-out description.
@@ -278,7 +278,7 @@ def main() -> None:
                 "true_label": row["label"],
                 "A_prediction": pa,
                 "B_prediction": pb,
-                "C_prediction": pc,
+                "C_logistic_experiment_prediction": pc,
             })
         write_csv(results_dir / "model_comparison.csv", comparison)
         write_csv(results_dir / "test_predictions.csv", all_predictions)
