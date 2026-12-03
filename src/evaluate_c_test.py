@@ -4,7 +4,7 @@ Run from the PokemonNLP_Start project root:
     python -m src.evaluate_c_test
 
 This script does NOT train or tune a model. It loads the frozen C pipeline
-saved by tune_d_char_weight.py and evaluates it once on test.jsonl.
+saved by train_c.py and evaluates it once on test.jsonl.
 It reads Train/Valid only to verify the fixed species-level split integrity.
 Do not change model settings based on these Test results.
 """
