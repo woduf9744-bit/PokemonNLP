@@ -1,2 +1,2 @@
 ﻿model,text,predicted_type
-C,몸속에 불꽃을 모아 두었다가 위급할 때 한꺼번에 방출한다.,불꽃
+C_logistic_experiment,몸속에 불꽃을 모아 두었다가 위급할 때 한꺼번에 방출한다.,불꽃
