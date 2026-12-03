@@ -21,7 +21,6 @@
 ### 모델 및 평가
 - A: Train 다수 클래스 예측 기준선을 구현했습니다.
 - B: 단어 TF-IDF + Logistic Regression 모델을 구현했습니다.
-- B: 단어 TF-IDF + Logistic Regression 모델을 구현했습니다.
 - 이전 C 실험: 단어·글자 TF-IDF + Logistic Regression을 추가 실험으로 보존했습니다.
 - 최종 C: 단어·글자 TF-IDF + LinearSVC를 공식 모델로 정리했습니다. 기존 D1 모델을 C로 이름만 바꾼 것이 아니라, 학습 스크립트·모델 파일 경로·예측 경로·평가 결과 파일명을 함께 분리했습니다.
 - Validation 결과로 설정을 선택하고, 선택 이후 Test를 최종 평가에 사용했습니다.
