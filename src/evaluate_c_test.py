@@ -153,6 +153,12 @@ def main() -> None:
 
     results_dir = Path(config.get("results_dir", "results"))
     results_dir.mkdir(parents=True, exist_ok=True)
+    selection_path = results_dir / "c_char_weight_tuning_selection.json"
+    if not selection_path.is_file():
+        raise FileNotFoundError(
+            f"C Validation 선택 기록이 없습니다: {selection_path}\\n먼저 python -m src.train_c 를 실행하세요."
+        )
+    selection = json.loads(selection_path.read_text(encoding="utf-8-sig"))
     predictions_path = results_dir / "c_final_test_predictions.csv"
     errors_path = results_dir / "c_final_test_errors.csv"
     report_path = results_dir / "c_final_test_report.json"
@@ -166,19 +172,19 @@ def main() -> None:
         "model_file": str(args.model),
         "model_settings_from_selected_experiment": {
             "classifier": "LinearSVC",
-            "C": 1.0,
-            "class_weight": "balanced",
-            "word_feature_weight": 1.0,
-            "character_feature_weight": 1.25,
+            "C": selection["fixed_C"],
+            "class_weight": selection["fixed_class_weight"],
+            "word_feature_weight": selection["fixed_word_feature_weight"],
+            "character_feature_weight": selection["selected_character_feature_weight"],
             "character_analyzer": "char",
-            "character_ngram_range": [2, 2],
-            "character_min_df": 2,
+            "character_ngram_range": selection["fixed_character_ngram_range"],
+            "character_min_df": selection["fixed_character_min_df"],
             "word_vocabulary_and_idf_fit_on": "train_only",
             "character_idf_fit_on": "train_only",
         },
         "selection_metric_used_before_test": "validation_macro_f1",
-        "selected_validation_accuracy": 0.8690476190476191,
-        "selected_validation_macro_f1": 0.8572368849788206,
+        "selected_validation_accuracy": selection["selected_valid_accuracy"],
+        "selected_validation_macro_f1": selection["selected_valid_macro_f1"],
         "train_descriptions": len(train_rows),
         "valid_descriptions": len(valid_rows),
         "test_descriptions": len(test_rows),
