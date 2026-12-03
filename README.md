@@ -31,7 +31,7 @@ PokemonNLP는 포켓몬의 한국어 도감 설명을 입력받아 불꽃·물·
 | NLP 태스크 | 한국어 문장 단일 레이블 분류 |
 | 입력 | 포켓몬 한국어 도감 설명 |
 | 출력 | 불꽃 / 물 / 풀 / 전기 |
-| 데이터 출처 | 한국어 포켓몬 도감 설명이 포함된 CSV 자료 |
+| 데이터 출처 | [PokéAPI CSV](https://github.com/PokeAPI/pokeapi/tree/de6760be38b60a3024f1d9054330ff265f0dc619/data/v2/csv) (고정 revision) |
 | 데이터 분할 단위 | 포켓몬 종(`group_id`) |
 | 난수 시드 | `42` |
 | 평가 지표 | Accuracy, Macro-F1 |
@@ -139,7 +139,9 @@ OOV = \frac{1,048}{1,929} \times 100 \approx 54.33\%
 
 - **A:** Train 최빈 타입을 예측하는 Majority Baseline
 - **B:** 단어 TF-IDF + Logistic Regression
-- **C:** 단어 + 글자 TF-IDF + LinearSVC (Validation 기반 하이퍼파라미터 선택)
+- **C:** 단어 + 글자 TF-IDF + LinearSVC (Train/Validation으로 선택한 최종 모델)
+
+기존 실험 과정에서 Word + Character TF-IDF + Logistic Regression을 C로 부른 기록이 남아 있습니다. 현재 제출 기준의 공식 C는 LinearSVC이며, 이전 Logistic Regression 결과는 `*_lr_experiment` 또는 `*_legacy_logistic` 파일로 분리했습니다.
 
 ## 관련 연구
 
@@ -223,21 +225,17 @@ C 최종 Test 결과는 170개 중 114개를 맞혔고 56개를 틀렸습니다.
 
 위 원인은 문장과 모델 특징 점수를 바탕으로 한 해석이며, 특정 단어가 오분류의 유일한 원인이라고 단정하지 않습니다.
 
-상세 오분류 10개: [`results/error_analysis_10.md`](results/error_analysis_10.md)
+상세 오분류 10개: [`results/error_analysis_10.md`](results/error_analysis_10.md) · 전체 결과: [`results/c_final_test_errors.csv`](results/c_final_test_errors.csv)
 
 ## 새로운 입력 예측
 
-기존 Train, Validation, Test에 포함되지 않은 새로운 문장 5개를 사용해 기능을 시연했습니다. 아래는 저장된 데모 예측 결과이며, 공식 Test 성능 비교와는 별도로 제시합니다.
+새로운 한국어 문장을 입력하면 저장된 모델로 타입을 예측할 수 있습니다. 공식 C는 LinearSVC 모델 파일 `models/C_word_char_linearsvc.joblib`을 불러옵니다. 예측 문장은 공식 Test 데이터와 별도로 취급하며, 성능 평가에 포함하지 않습니다.
 
-| 번호 | 새 입력 문장 | 예측 결과 |
-|---|---|---|
-| 1 | 몸속에 불꽃을 모아 두었다가 위급할 때 한꺼번에 방출한다. | 불꽃 |
-| 2 | 꼬리 끝에서 꺼지지 않는 작은 불꽃을 피우며 밤길을 밝힌다. | 불꽃 |
-| 3 | 등에 자라는 잎은 햇빛을 받으면 더욱 싱싱해지고 향기를 내뿜는다. | 풀 |
-| 4 | 몸속에 물을 저장하는 주머니가 있어 오랜 시간 비가 오지 않아도 버틴다. | 물 |
-| 5 | 주변의 온도와 습도에 따라 몸의 무늬와 움직임이 달라진다. | 물 |
+```powershell
+python -m src.predict --model C --input configs/demo_texts.json
+```
 
-입력 문장은 `configs/demo_texts.json`, 예측 결과는 `results/demo_predictions.csv`에서 확인할 수 있습니다. 이 결과는 기능 시연이며 Test 점수에 포함하지 않았습니다.
+실행 결과는 `results/demo_predictions.csv`에 저장됩니다. 이 파일은 C 모델을 새로 학습한 뒤 위 명령을 실행하면 생성됩니다. 이전 Logistic Regression 모델로 만든 예측은 [`results/demo_predictions_legacy_logistic.csv`](results/demo_predictions_legacy_logistic.csv)에 별도로 보존했습니다.
 
 ## 설치 및 실행
 
@@ -256,32 +254,32 @@ python -m src.preprocess
 python -m src.build_vocab
 ```
 
-### 기본 모델 학습 및 평가
+### A/B 기준 실험 및 이전 Logistic Regression 기록
 
 ```powershell
 python -m src.train
 ```
 
-### C 추가 실험 및 최종 평가
+이 명령은 A/B 기준 결과와 이전 Word + Character Logistic Regression 실험을 생성합니다. 결과는 `model_comparison_lr_experiment.csv` 등에 저장되며 공식 C 비교표를 덮어쓰지 않습니다.
+
+### 공식 C 모델 학습 및 최종 평가
 
 ```powershell
-python -m src.train_d
-python -m src.tune_d
-python -m src.tune_d_char_range
-python -m src.tune_d_char_min_df
-python -m src.tune_d_char_weight
-python -m src.tune_d_char_analyzer
-python -m src.tune_d_word_bigram
-python -m src.tune_d_species_weight
-python -m src.tune_d_class_weight
-python -m src.evaluate_d1_test
+python -m src.train_c
+python -m src.evaluate_c_test
 ```
 
-스크립트 파일명에는 이전 실험 표기인 `d1`이 남아 있지만, 과제 제출 문서에서는 해당 모델을 C로 표기합니다.
+- `train_c.py`: Train 데이터로 Word/Character TF-IDF와 LinearSVC를 학습하고 Validation Macro-F1 기준으로 문자 특징 가중치를 선택합니다. Test는 읽지 않습니다.
+- `evaluate_c_test.py`: 저장된 C 모델을 불러와 고정 Test에서 한 번 평가합니다. 결과는 `c_final_test_*.csv/json`과 공식 `model_comparison.csv`에 저장됩니다.
+- 과거 실험 스크립트 `tune_d*.py`, `evaluate_d1_test.py`는 실험 이력을 위해 저장소에 남겨 두었습니다. 제출 및 재현의 기본 경로는 위의 C 전용 스크립트입니다.
 
 ### 새로운 입력 예측
 
-새 입력 예측 결과는 `results/demo_predictions.csv`에 저장되어 있습니다. 현재 README에 표시한 5개 문장은 기능 시연용이며, Test 평가 점수에는 포함하지 않았습니다. C의 공식 최종 Test 평가는 `python -m src.evaluate_d1_test` 명령으로 수행합니다.
+```powershell
+python -m src.predict --model C --input configs/demo_texts.json
+```
+
+결과는 `results/demo_predictions.csv`에 저장됩니다. 이 예측은 기능 시연용이며 공식 Test 성능에는 포함하지 않습니다.
 
 **평가 원칙:** Train은 학습, Validation은 설정 선택, Test는 최종 평가에 사용합니다. Test 결과를 확인한 뒤 설정을 변경하지 않습니다.
 
@@ -290,7 +288,7 @@ python -m src.evaluate_d1_test
 ```text
 PokemonNLP/
 ├── assets/
-│   ├── project-purpose.png
+│   ├── pokemonnlp-banner.png
 │   ├── data-split.png
 │   ├── nlp-pipeline.png
 │   └── model-comparison.png
@@ -304,19 +302,20 @@ PokemonNLP/
 │   ├── vocab_stats.json
 │   ├── tokenization_examples.json
 │   ├── model_comparison.csv
-│   ├── demo_predictions.csv
-│   ├── d1_final_test_predictions.csv
-│   ├── d1_final_test_errors.csv
+│   ├── model_comparison.csv           # 공식 A/B/C 비교 (C=LinearSVC)
+│   ├── demo_predictions.csv           # C 모델 실행 후 생성
+│   ├── c_final_test_predictions.csv
+│   ├── c_final_test_errors.csv
 │   └── error_analysis_10.md
 ├── src/
 │   ├── preprocess.py
 │   ├── build_vocab.py
 │   ├── tokenization.py
-│   ├── train.py
+│   ├── train.py                 # A/B 및 이전 LR 실험
 │   ├── predict.py
-│   ├── train_d.py
-│   ├── tune_d*.py
-│   └── evaluate_d1_test.py
+│   ├── train_c.py
+│   ├── evaluate_c_test.py
+│   └── tune_d*.py                 # 이전 D1 실험 기록
 ├── vocab.json
 ├── requirements.txt
 ├── changes.md
