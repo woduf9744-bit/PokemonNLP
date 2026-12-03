@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="title desc">
+  <title id="title">PokemonNLP final model comparison</title>
+  <desc id="desc">Test Accuracy and Macro-F1 for A Majority Baseline, B Word TF-IDF Logistic Regression, and D1 Word and Character TF-IDF LinearSVC.</desc>
+  <style>
+    text { font-family: Arial, 'Malgun Gothic', sans-serif; fill: #1f2937; }
+    .small { font-size: 17px; fill: #4b5563; }
+    .label { font-size: 21px; }
+    .value { font-size: 18px; font-weight: 600; }
+    .title { font-size: 28px; font-weight: 700; }
+    .grid { stroke: #d9e0e8; stroke-width: 1; }
+  </style>
+  <rect width="1200" height="440" fill="#ffffff"/>
+  <text x="600" y="42" text-anchor="middle" class="title">PokemonNLP · 최종 모델 Test 성능 비교</text>
+  <rect x="770" y="63" width="18" height="18" rx="2" fill="#2678b8"/><text x="798" y="78" class="small">Accuracy</text>
+  <rect x="930" y="63" width="18" height="18" rx="2" fill="#f28e2b"/><text x="958" y="78" class="small">Macro-F1 (×100)</text>
+  <g class="grid">
+    <line x1="310" y1="108" x2="310" y2="370"/><line x1="410" y1="108" x2="410" y2="370"/>
+    <line x1="510" y1="108" x2="510" y2="370"/><line x1="610" y1="108" x2="610" y2="370"/>
+    <line x1="710" y1="108" x2="710" y2="370"/><line x1="810" y1="108" x2="810" y2="370"/>
+    <line x1="910" y1="108" x2="910" y2="370"/>
+  </g>
+  <g class="small" text-anchor="middle">
+    <text x="310" y="395">0</text><text x="410" y="395">10</text><text x="510" y="395">20</text>
+    <text x="610" y="395">30</text><text x="710" y="395">40</text><text x="810" y="395">50</text><text x="910" y="395">60</text>
+    <text x="610" y="426">점수 (%)</text>
+  </g>
+  <g class="label" text-anchor="end">
+    <text x="290" y="157">A · 기준선</text>
+    <text x="290" y="247">B · 단어 TF-IDF</text>
+    <text x="290" y="337">D1 · 단어+문자 TF-IDF + LinearSVC</text>
+  </g>
+  <g>
+    <rect x="310" y="125" width="488.2" height="24" rx="3" fill="#2678b8"/><text x="808" y="143" class="value">48.82</text>
+    <rect x="310" y="153" width="164.0" height="24" rx="3" fill="#f28e2b"/><text x="484" y="171" class="value">16.40</text>
+    <rect x="310" y="215" width="617.6" height="24" rx="3" fill="#2678b8"/><text x="938" y="233" class="value">61.76</text>
+    <rect x="310" y="243" width="558.0" height="24" rx="3" fill="#f28e2b"/><text x="878" y="261" class="value">55.80</text>
+    <rect x="310" y="305" width="670.6" height="24" rx="3" fill="#2678b8"/><text x="991" y="323" class="value">67.06</text>
+    <rect x="310" y="333" width="624.8" height="24" rx="3" fill="#f28e2b"/><text x="945" y="351" class="value">62.48</text>
+  </g>
+</svg>
