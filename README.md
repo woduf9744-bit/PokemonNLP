@@ -14,7 +14,6 @@
 - [데이터 분할](#데이터-분할)
 - [어휘 구축 및 토큰화](#어휘-구축-및-토큰화)
 - [모델 작동 과정](#모델-작동-과정)
-- [관련 연구](#관련-연구)
 - [모델 및 비교 실험](#모델-및-비교-실험)
 - [오분류 분석](#오분류-분석)
 - [새로운 입력 예측](#새로운-입력-예측)
@@ -130,7 +129,7 @@ OOV = \frac{1,048}{1,929} \times 100 \approx 54.33\%
 - 토큰: `["꼬리의", "불꽃은", "기분을", "표현한다.", "즐거울", "때는", "흔들흔들", "불꽃이", "흔들리고", "화가", "났을", "때는", "활활", "맹렬히", "불타오른다."]`
 - ID: `[62, 105, 320, 1, 1, 41, 1, 21, 1, 306, 881, 41, 1481, 1, 587]`
 
-`vocab.json`은 토큰을 ID로 변환하고 미등록 토큰을 확인하는 데 사용합니다. TF-IDF 모델은 토큰 ID 숫자를 입력으로 사용하는 것이 아니라 Train에서 학습한 단어 및 글자 특징의 가중치 벡터를 사용합니다. 에서 사용하는 단어 TF-IDF와 글자 TF-IDF의 어휘 및 IDF도 Train 데이터에만 적합했습니다.
+`vocab.json`은 토큰을 ID로 변환하고 미등록 토큰을 확인하는 데 사용합니다. TF-IDF 모델은 토큰 ID 숫자를 입력으로 사용하는 것이 아니라 Train에서 학습한 단어 및 글자 특징의 가중치 벡터를 사용합니다. D1에서 사용하는 단어 TF-IDF와 글자 TF-IDF의 어휘 및 IDF도 Train 데이터에만 적합했습니다.
 
 ## 모델 작동 과정
 
@@ -140,7 +139,7 @@ OOV = \frac{1,048}{1,929} \times 100 \approx 54.33\%
 
 - **A:** Train 최빈 타입을 예측하는 Majority Baseline
 - **B:** 단어 TF-IDF + Logistic Regression
-- **C:** 단어 + 글자 TF-IDF + LinearSVC (Validation 기반 하이퍼파라미터 선택)
+- **D1:** 단어 + 글자 TF-IDF + LinearSVC (Validation 기반 하이퍼파라미터 선택)
 
 ## 관련 연구
 
@@ -150,36 +149,36 @@ OOV = \frac{1,048}{1,929} \times 100 \approx 54.33\%
 |---|---|
 | Sebastiani (2002), [Machine Learning in Automated Text Categorization](https://doi.org/10.1145/505282.505283) | 지도학습 텍스트 분류에서 문서 표현과 분류 알고리즘을 정리한 리뷰 논문으로, 전처리·특징 표현·분류기 평가라는 전체 흐름의 배경이 됩니다. |
 | Cavnar & Trenkle (1994), [N-Gram-Based Text Categorization](https://www.cis.lmu.de/~stef/seminare/sprachenidentifizierung/cavnar_trenkle.pdf) | 문자 n-gram 빈도 프로파일로 문서를 범주화한 초기 연구로, 단어 전체가 아닌 문자 조각을 특징으로 활용하는 접근과 관련됩니다. |
-| Joachims (1998), [Text Categorization with Support Vector Machines](https://doi.org/10.1007/BFB0026683) | SVM을 텍스트 범주화에 적용한 연구로, C에서 LinearSVC를 사용한 선택의 배경 자료입니다. |
-| Piskorski & Jacquet (2020), [TF-IDF Character N-grams versus Word Embedding-based Models](https://aclanthology.org/2020.aespen-1.6/) | 짧은 텍스트 분류에서 TF-IDF 가중 문자 n-gram과 SVM을 실험한 연구로, C의 단어·문자 TF-IDF와 LinearSVC 조합에 가장 직접적으로 연결됩니다. |
+| Joachims (1998), [Text Categorization with Support Vector Machines](https://doi.org/10.1007/BFB0026683) | SVM을 텍스트 범주화에 적용한 연구로, D1에서 LinearSVC를 사용한 선택의 배경 자료입니다. |
+| Piskorski & Jacquet (2020), [TF-IDF Character N-grams versus Word Embedding-based Models](https://aclanthology.org/2020.aespen-1.6/) | 짧은 텍스트 분류에서 TF-IDF 가중 문자 n-gram과 SVM을 실험한 연구로, D1의 단어·문자 TF-IDF와 LinearSVC 조합에 가장 직접적으로 연결됩니다. |
 
-C의 단어 특징·문자 n-gram·LinearSVC 조합은 이러한 선행 연구와 방법론적 접점이 있습니다. 다만 해당 논문의 설정이나 실험 결과를 그대로 재현한 것은 아니며, 최종 성능은 본 프로젝트의 고정된 Train/Validation/Test 분할에서 별도로 측정했습니다.
+D1의 단어 특징·문자 n-gram·LinearSVC 조합은 이러한 선행 연구와 방법론적 접점이 있습니다. 다만 해당 논문의 설정이나 실험 결과를 그대로 재현한 것은 아니며, 최종 성능은 본 프로젝트의 고정된 Train/Validation/Test 분할에서 별도로 측정했습니다.
 
 ## 모델 및 비교 실험
 
-최종 문서의 비교 모델은 A, B, C 세 가지입니다. A는 기준선, B는 단어 특징 기반 분류기, C은 단어·문자 특징과 LinearSVC를 결합한 확장 모델입니다.
+최종 문서의 비교 모델은 A, B, D1 세 가지입니다. A는 기준선, B는 단어 특징 기반 분류기, D1은 단어·문자 특징과 LinearSVC를 결합한 확장 모델입니다.
 
 | 모델 | 구성 | 목적 |
 |---|---|---|
 | A | Train 다수 클래스 예측 | 기준선 |
 | B | Word TF-IDF + Logistic Regression | 단어 특징 기반 기본 분류기 |
-| C | Word + Character TF-IDF + LinearSVC | 단어·문자 특징을 결합한 확장 분류기 |
+| D1 | Word + Character TF-IDF + LinearSVC | 단어·문자 특징을 결합한 확장 분류기 |
 
 ### Test 성능
 
-<p align="center"><img src="assets/model-comparison-final.svg" width="100%" alt="Test Accuracy와 Macro-F1 비교"></p>
+<p align="center"><img src="assets/model-comparison.png" width="100%" alt="Test Accuracy와 Macro-F1 비교"></p>
 
 | 모델 | Test Accuracy | Test Macro-F1 |
 |---|---:|---:|
 | A. Majority Baseline | 48.82% | 0.1640 |
 | B. Word TF-IDF + LR | 61.76% | 0.5580 |
-| C. Word + Character TF-IDF + LinearSVC | **67.06%** | **0.6248** |
+| D1. Word + Character TF-IDF + LinearSVC | **67.06%** | **0.6248** |
 
-선택한 세 모델 중 C이 Test Accuracy와 Test Macro-F1 모두 가장 높았습니다. C은 B보다 Accuracy가 약 5.30%p, Macro-F1이 약 0.0669 높았습니다. Test 170개 중 114개를 정확히 분류했으며, 이 결과는 Validation에서 선택한 설정을 고정한 뒤 산출했습니다.
+선택한 세 모델 중 D1이 Test Accuracy와 Test Macro-F1 모두 가장 높았습니다. D1은 B보다 Accuracy가 약 5.30%p, Macro-F1이 약 0.0669 높았습니다. Test 170개 중 114개를 정확히 분류했으며, 이 결과는 Validation에서 선택한 설정을 고정한 뒤 산출했습니다.
 
-### C Validation 하이퍼파라미터 선택
+### D1 Validation 하이퍼파라미터 선택
 
-C의 설정은 Test가 아닌 Validation 결과를 기준으로 선택했습니다.
+D1의 설정은 Test가 아닌 Validation 결과를 기준으로 선택했습니다.
 
 | 실험 요소 | 후보 | 선택값 | 선택 시 Validation Accuracy | Validation Macro-F1 |
 |---|---|---|---:|---:|
@@ -196,7 +195,7 @@ C의 설정은 Test가 아닌 Validation 결과를 기준으로 선택했습니�
 
 ## 오분류 분석
 
-C 최종 Test 결과는 170개 중 114개를 맞혔고 56개를 틀렸습니다. Test Accuracy는 67.06%, Macro-F1은 0.6248입니다.
+D1 최종 Test 결과는 170개 중 114개를 맞혔고 56개를 틀렸습니다. Test Accuracy는 67.06%, Macro-F1은 0.6248입니다.
 
 혼동행렬의 클래스 순서는 불꽃, 물, 풀, 전기입니다.
 
@@ -263,7 +262,7 @@ python -m src.build_vocab
 python -m src.train
 ```
 
-### C 추가 실험 및 최종 평가
+### D1 추가 실험 및 최종 평가
 
 ```powershell
 python -m src.train_d
@@ -275,12 +274,12 @@ python -m src.tune_d_char_analyzer
 python -m src.tune_d_word_bigram
 python -m src.tune_d_species_weight
 python -m src.tune_d_class_weight
-python -m src.evaluate_C_test
+python -m src.evaluate_d1_test
 ```
 
 ### 새로운 입력 예측
 
-새 입력 예측 결과는 `results/demo_predictions.csv`에 저장되어 있습니다. 현재 README에 표시한 5개 문장은 기능 시연용이며, Test 평가 점수에는 포함하지 않았습니다. C의 공식 최종 Test 평가는 `python -m src.evaluate_C_test` 명령으로 수행합니다.
+새 입력 예측 결과는 `results/demo_predictions.csv`에 저장되어 있습니다. 현재 README에 표시한 5개 문장은 기능 시연용이며, Test 평가 점수에는 포함하지 않았습니다. D1의 공식 최종 Test 평가는 `python -m src.evaluate_d1_test` 명령으로 수행합니다.
 
 **평가 원칙:** Train은 학습, Validation은 설정 선택, Test는 최종 평가에 사용합니다. Test 결과를 확인한 뒤 설정을 변경하지 않습니다.
 
@@ -289,7 +288,7 @@ python -m src.evaluate_C_test
 ```text
 PokemonNLP/
 ├── assets/
-│   ├── pokemonnlp-banner.png
+│   ├── project-purpose.png
 │   ├── data-split.png
 │   ├── nlp-pipeline.png
 │   └── model-comparison.png
@@ -304,8 +303,8 @@ PokemonNLP/
 │   ├── tokenization_examples.json
 │   ├── model_comparison.csv
 │   ├── demo_predictions.csv
-│   ├── C_final_test_predictions.csv
-│   ├── C_final_test_errors.csv
+│   ├── d1_final_test_predictions.csv
+│   ├── d1_final_test_errors.csv
 │   └── error_analysis_10.md
 ├── src/
 │   ├── preprocess.py
@@ -315,7 +314,7 @@ PokemonNLP/
 │   ├── predict.py
 │   ├── train_d.py
 │   ├── tune_d*.py
-│   └── evaluate_C_test.py
+│   └── evaluate_d1_test.py
 ├── vocab.json
 ├── requirements.txt
 ├── changes.md
