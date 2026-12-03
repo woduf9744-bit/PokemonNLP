@@ -301,9 +301,10 @@ PokemonNLP/
 │   ├── data_stats.json
 │   ├── vocab_stats.json
 │   ├── tokenization_examples.json
-│   ├── model_comparison.csv
 │   ├── model_comparison.csv           # 공식 A/B/C 비교 (C=LinearSVC)
+│   ├── model_comparison_lr_experiment.csv
 │   ├── demo_predictions.csv           # C 모델 실행 후 생성
+│   ├── demo_predictions_legacy_logistic.csv
 │   ├── c_final_test_predictions.csv
 │   ├── c_final_test_errors.csv
 │   └── error_analysis_10.md
