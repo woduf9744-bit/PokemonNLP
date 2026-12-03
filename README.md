@@ -159,7 +159,7 @@ OOV = \frac{1,048}{1,929} \times 100 \approx 54.33\%
 
 ## 모델 및 비교 실험
 
-최종 문서의 비교 모델은 A, B, C 세 가지입니다. A는 기준선, B는 단어 특징 기반 분류기, C는 단어·문자 특징과 LinearSVC를 결합한 확장 모델입니다.
+공식 비교 모델은 A, B, C 세 가지입니다. A는 기준선, B는 단어 특징 기반 Logistic Regression, C는 B에 문자 TF-IDF 특징을 추가한 Logistic Regression입니다. LinearSVC는 별도 D1 추가 실험입니다.
 
 | 모델 | 구성 | 목적 |
 |---|---|---|
