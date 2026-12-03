@@ -291,7 +291,7 @@ PokemonNLP/
 │   ├── pokemonnlp-banner.png
 │   ├── data-split.png
 │   ├── nlp-pipeline.png
-│   └── model-comparison.png
+│   └── model-comparison-final.svg
 ├── configs/
 │   ├── config.json
 │   └── demo_texts.json
