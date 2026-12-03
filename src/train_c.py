@@ -30,15 +30,15 @@ from sklearn.svm import LinearSVC
 
 LABEL_ORDER = ["불꽃", "물", "풀", "전기"]
 CHAR_WEIGHT_CANDIDATES = [0.5, 0.75, 1.0, 1.25, 1.5]
-FIXEC_CHAR_NGRAM_RANGE = (2, 2)
-FIXEC_CHAR_MIN_DF = 2
-FIXEC_C = 1.0
-FIXEC_CLASS_WEIGHT = "balanced"
-EXPECTEC_TRAIN = 766
-EXPECTEC_VALID = 168
-EXPECTEC_TRAIN_SPECIES = 120
-EXPECTEC_VALIC_SPECIES = 26
-EXPECTEC_VOCAB_SIZE = 1495
+FIXED_CHAR_NGRAM_RANGE = (2, 2)
+FIXED_CHAR_MIN_DF = 2
+FIXED_C = 1.0
+FIXED_CLASS_WEIGHT = "balanced"
+EXPECTED_TRAIN = 766
+EXPECTED_VALID = 168
+EXPECTED_TRAIN_SPECIES = 120
+EXPECTED_VALID_SPECIES = 26
+EXPECTED_VOCAB_SIZE = 1495
 
 
 def read_jsonl(path: Path) -> list[dict[str, Any]]:
@@ -95,18 +95,18 @@ def make_model(vocabulary: dict[str, int], char_weight: float, seed: int) -> Pip
     )
     char = TfidfVectorizer(
         analyzer="char",
-        ngram_range=FIXEC_CHAR_NGRAM_RANGE,
+        ngram_range=FIXED_CHAR_NGRAM_RANGE,
         lowercase=False,
         sublinear_tf=True,
-        min_df=FIXEC_CHAR_MIN_DF,
+        min_df=FIXED_CHAR_MIN_DF,
     )
     features = FeatureUnion(
         [("word", word), ("char", char)],
         transformer_weights={"word": 1.0, "char": char_weight},
     )
     classifier = LinearSVC(
-        C=FIXEC_C,
-        class_weight=FIXEC_CLASS_WEIGHT,
+        C=FIXED_C,
+        class_weight=FIXED_CLASS_WEIGHT,
         max_iter=20000,
         random_state=seed,
     )
@@ -135,16 +135,16 @@ def main() -> None:
     train_rows = read_jsonl(Path(config["data"]["train"]))
     valid_rows = read_jsonl(Path(config["data"]["valid"]))
 
-    if len(train_rows) != EXPECTEC_TRAIN or len(valid_rows) != EXPECTEC_VALID:
+    if len(train_rows) != EXPECTED_TRAIN or len(valid_rows) != EXPECTED_VALID:
         raise ValueError(
             f"고정 분할 수가 예상과 다릅니다: Train={len(train_rows)}, Valid={len(valid_rows)} "
-            f"(예상 {EXPECTEC_TRAIN}/{EXPECTEC_VALID})"
+            f"(예상 {EXPECTED_TRAIN}/{EXPECTED_VALID})"
         )
     train_groups = {str(row["group_id"]) for row in train_rows}
     valid_groups = {str(row["group_id"]) for row in valid_rows}
     if train_groups & valid_groups:
         raise ValueError("Train/Valid에 동일 포켓몬 종이 포함되어 있습니다.")
-    if len(train_groups) != EXPECTEC_TRAIN_SPECIES or len(valid_groups) != EXPECTEC_VALIC_SPECIES:
+    if len(train_groups) != EXPECTED_TRAIN_SPECIES or len(valid_groups) != EXPECTED_VALID_SPECIES:
         raise ValueError(
             f"포켓몬 종 수가 예상과 다릅니다: Train={len(train_groups)}, Valid={len(valid_groups)}"
         )
@@ -153,9 +153,9 @@ def main() -> None:
 
     vocab_path = Path(config["vocab"]["output"])
     vocabulary = load_train_vocabulary(vocab_path)
-    if len(vocabulary) != EXPECTEC_VOCAB_SIZE:
+    if len(vocabulary) != EXPECTED_VOCAB_SIZE:
         raise ValueError(
-            f"Train 전용 어휘 크기가 예상과 다릅니다: {len(vocabulary)} (예상 {EXPECTEC_VOCAB_SIZE})"
+            f"Train 전용 어휘 크기가 예상과 다릅니다: {len(vocabulary)} (예상 {EXPECTED_VOCAB_SIZE})"
         )
 
     x_train = [row["text"] for row in train_rows]
@@ -186,9 +186,9 @@ def main() -> None:
             "character_feature_weight": char_weight,
             "word_feature_weight": 1.0,
             "character_ngram_range": "2-2",
-            "character_min_df": FIXEC_CHAR_MIN_DF,
-            "C": FIXEC_C,
-            "class_weight": FIXEC_CLASS_WEIGHT,
+            "character_min_df": FIXED_CHAR_MIN_DF,
+            "C": FIXED_C,
+            "class_weight": FIXED_CLASS_WEIGHT,
             "train_descriptions": len(train_rows),
             "valid_descriptions": len(valid_rows),
             "valid_accuracy": accuracy,
@@ -241,10 +241,10 @@ def main() -> None:
         "changed_factor_only": "character_feature_weight_in_FeatureUnion",
         "candidate_character_feature_weights": CHAR_WEIGHT_CANDIDATES,
         "fixed_word_feature_weight": 1.0,
-        "fixed_character_ngram_range": list(FIXEC_CHAR_NGRAM_RANGE),
-        "fixed_character_min_df": FIXEC_CHAR_MIN_DF,
-        "fixed_C": FIXEC_C,
-        "fixed_class_weight": FIXEC_CLASS_WEIGHT,
+        "fixed_character_ngram_range": list(FIXED_CHAR_NGRAM_RANGE),
+        "fixed_character_min_df": FIXED_CHAR_MIN_DF,
+        "fixed_C": FIXED_C,
+        "fixed_class_weight": FIXED_CLASS_WEIGHT,
         "selected_character_feature_weight": best_weight,
         "selected_valid_accuracy": best_row["valid_accuracy"],
         "selected_valid_macro_f1": best_row["valid_macro_f1"],
