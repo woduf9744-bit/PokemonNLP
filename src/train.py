@@ -280,8 +280,8 @@ def main() -> None:
                 "B_prediction": pb,
                 "C_logistic_experiment_prediction": pc,
             })
-        write_csv(results_dir / "model_comparison.csv", comparison)
-        write_csv(results_dir / "test_predictions.csv", all_predictions)
+        write_csv(results_dir / "model_comparison_lr_experiment.csv", comparison)
+        write_csv(results_dir / "test_predictions_lr_experiment.csv", all_predictions)
 
         # Error analysis is generated for the model with the highest validation macro-F1.
         validation_winner = max(
