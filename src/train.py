@@ -370,6 +370,54 @@ def main() -> None:
                 "results/best_params.json",
             ],
         }
+        c_report = classification_report(
+            y_test, c_pred, labels=LABEL_ORDER, output_dict=True, zero_division=0
+        )
+        c_summary = {
+            "status": "official_c_logistic_regression_test_completed",
+            "model": "C_word_char_tfidf",
+            "model_file": "models/C_word_char_tfidf.joblib",
+            "model_settings_from_validation_selection": {
+                "classifier": "LogisticRegression",
+                "C": selected["C"]["C"],
+                "class_weight": selected["C"]["class_weight"] or "none",
+                "word_features": "word TF-IDF",
+                "character_features": "character TF-IDF",
+                "character_analyzer": "char",
+                "character_ngram_range": [2, 3],
+                "character_min_df": 1,
+                "word_idf_fit_split": "train_only",
+                "character_idf_fit_split": "train_only",
+            },
+            "selection_metric_used_before_test": "validation_macro_f1",
+            "selected_validation_accuracy": selected["C"]["valid_accuracy"],
+            "selected_validation_macro_f1": selected["C"]["valid_macro_f1"],
+            "train_descriptions": len(train_rows),
+            "valid_descriptions": len(valid_rows),
+            "test_descriptions": len(test_rows),
+            "train_species": len({str(row["group_id"]) for row in train_rows}),
+            "valid_species": len({str(row["group_id"]) for row in valid_rows}),
+            "test_species": len({str(row["group_id"]) for row in test_rows}),
+            "test_accuracy": metrics(y_test, c_pred)["accuracy"],
+            "test_macro_f1": metrics(y_test, c_pred)["macro_f1"],
+            "test_correct_count": int(sum(a == b for a, b in zip(y_test, c_pred))),
+            "test_error_count": len(c_final_errors),
+            "test_label_counts": dict(Counter(y_test)),
+            "test_prediction_counts": dict(Counter(c_pred)),
+            "label_order": LABEL_ORDER,
+            "test_confusion_matrix": confusion_matrix(
+                y_test, c_pred, labels=LABEL_ORDER
+            ).tolist(),
+            "classification_report": c_report,
+            "tuning_after_test": False,
+            "saved_predictions": "results/c_final_test_predictions.csv",
+            "saved_errors": "results/c_final_test_errors.csv",
+            "saved_report": "results/c_final_test_report.json",
+            "saved_summary": "results/c_final_test_summary.json",
+        }
+        (results_dir / "c_final_test_summary.json").write_text(
+            json.dumps(c_summary, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
+        )
         print(json.dumps(summary, ensure_ascii=False, indent=2))
     except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as error:
         parser.exit(1, f"학습/평가 실패: {error}\n")
