@@ -416,7 +416,7 @@ def main() -> None:
             "saved_summary": "results/c_final_test_summary.json",
         }
         (results_dir / "c_final_test_summary.json").write_text(
-            json.dumps(c_summary, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
+            json.dumps(c_summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
         print(json.dumps(summary, ensure_ascii=False, indent=2))
     except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as error:
