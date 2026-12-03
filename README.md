@@ -129,7 +129,7 @@ OOV = \frac{1,048}{1,929} \times 100 \approx 54.33\%
 - 토큰: `["꼬리의", "불꽃은", "기분을", "표현한다.", "즐거울", "때는", "흔들흔들", "불꽃이", "흔들리고", "화가", "났을", "때는", "활활", "맹렬히", "불타오른다."]`
 - ID: `[62, 105, 320, 1, 1, 41, 1, 21, 1, 306, 881, 41, 1481, 1, 587]`
 
-`vocab.json`은 토큰을 ID로 변환하고 미등록 토큰을 확인하는 데 사용합니다. TF-IDF 모델은 토큰 ID 숫자를 입력으로 사용하는 것이 아니라 Train에서 학습한 단어 및 글자 특징의 가중치 벡터를 사용합니다. C에서 사용하는 단어 TF-IDF와 글자 TF-IDF의 어휘 및 IDF도 Train 데이터에만 적합했습니다.
+`vocab.json`은 토큰을 ID로 변환하고 미등록 토큰을 확인하는 데 사용합니다. TF-IDF 모델은 토큰 ID 숫자를 입력으로 사용하는 것이 아니라 Train에서 학습한 단어 및 글자 특징의 가중치 벡터를 사용합니다. B와 C에서 사용하는 단어 TF-IDF 및 C의 문자 TF-IDF 어휘와 IDF도 Train 데이터에만 적합했습니다.
 
 ## 모델 작동 과정
 
@@ -139,9 +139,10 @@ OOV = \frac{1,048}{1,929} \times 100 \approx 54.33\%
 
 - **A:** Train 최빈 타입을 예측하는 Majority Baseline
 - **B:** 단어 TF-IDF + Logistic Regression
-- **C:** 단어 + 글자 TF-IDF + LinearSVC (Train/Validation으로 선택한 최종 모델)
+- **C:** 단어 + 글자 TF-IDF + Logistic Regression (B에서 문자 TF-IDF 특징만 추가)
+- **D1 추가 실험:** 단어 + 글자 TF-IDF + LinearSVC
 
-기존 실험 과정에서 Word + Character TF-IDF + Logistic Regression을 C로 부른 기록이 남아 있습니다. 현재 제출 기준의 공식 C는 LinearSVC이며, 이전 Logistic Regression 결과는 `*_lr_experiment` 또는 `*_legacy_logistic` 파일로 분리했습니다.
+공식 A/B/C 비교에서는 B와 C의 분류기를 모두 Logistic Regression으로 통일했습니다. 두 모델 모두 Validation에서 `C=10`, `class_weight=balanced`가 선택됐으며, C에는 문자 n-gram TF-IDF 특징만 추가했습니다. LinearSVC는 이미 수행한 별도 D1 실험으로 보존합니다.
 
 ## 관련 연구
 
@@ -151,10 +152,10 @@ OOV = \frac{1,048}{1,929} \times 100 \approx 54.33\%
 |---|---|
 | Sebastiani (2002), [Machine Learning in Automated Text Categorization](https://doi.org/10.1145/505282.505283) | 지도학습 텍스트 분류에서 문서 표현과 분류 알고리즘을 정리한 리뷰 논문으로, 전처리·특징 표현·분류기 평가라는 전체 흐름의 배경이 됩니다. |
 | Cavnar & Trenkle (1994), [N-Gram-Based Text Categorization](https://www.cis.lmu.de/~stef/seminare/sprachenidentifizierung/cavnar_trenkle.pdf) | 문자 n-gram 빈도 프로파일로 문서를 범주화한 초기 연구로, 단어 전체가 아닌 문자 조각을 특징으로 활용하는 접근과 관련됩니다. |
-| Joachims (1998), [Text Categorization with Support Vector Machines](https://doi.org/10.1007/BFB0026683) | SVM을 텍스트 범주화에 적용한 연구로, C에서 LinearSVC를 사용한 선택의 배경 자료입니다. |
-| Piskorski & Jacquet (2020), [TF-IDF Character N-grams versus Word Embedding-based Models](https://aclanthology.org/2020.aespen-1.6/) | 짧은 텍스트 분류에서 TF-IDF 가중 문자 n-gram과 SVM을 실험한 연구로, C의 단어·문자 TF-IDF와 LinearSVC 조합에 가장 직접적으로 연결됩니다. |
+| Joachims (1998), [Text Categorization with Support Vector Machines](https://doi.org/10.1007/BFB0026683) | SVM을 텍스트 범주화에 적용한 연구로, 추가 실험 D1에서 LinearSVC를 사용한 배경 자료입니다. |
+| Piskorski & Jacquet (2020), [TF-IDF Character N-grams versus Word Embedding-based Models](https://aclanthology.org/2020.aespen-1.6/) | 짧은 텍스트 분류에서 TF-IDF 가중 문자 n-gram과 SVM을 실험한 연구로, 단어·문자 TF-IDF의 특징 설계와 추가 실험 D1의 배경에 연결됩니다. |
 
-C의 단어 특징·문자 n-gram·LinearSVC 조합은 이러한 선행 연구와 방법론적 접점이 있습니다. 다만 해당 논문의 설정이나 실험 결과를 그대로 재현한 것은 아니며, 최종 성능은 본 프로젝트의 고정된 Train/Validation/Test 분할에서 별도로 측정했습니다.
+공식 C는 단어·문자 TF-IDF와 Logistic Regression을 사용합니다. D1은 문자 n-gram과 LinearSVC를 결합한 추가 실험입니다. 선행 연구의 설정이나 실험 결과를 그대로 재현한 것은 아니며, 성능은 본 프로젝트의 고정된 Train/Validation/Test 분할에서 별도로 측정했습니다.
 
 ## 모델 및 비교 실험
 
@@ -164,7 +165,7 @@ C의 단어 특징·문자 n-gram·LinearSVC 조합은 이러한 선행 연구�
 |---|---|---|
 | A | Train 다수 클래스 예측 | 기준선 |
 | B | Word TF-IDF + Logistic Regression | 단어 특징 기반 기본 분류기 |
-| C | Word + Character TF-IDF + LinearSVC | 단어·문자 특징을 결합한 확장 분류기 |
+| C | Word + Character TF-IDF + Logistic Regression | B에 문자 특징만 추가한 확장 분류기 |
 
 ### Test 성능
 
@@ -174,62 +175,70 @@ C의 단어 특징·문자 n-gram·LinearSVC 조합은 이러한 선행 연구�
 |---|---:|---:|---:|---:|
 | A. Majority Baseline | 51.19% | 0.1693 | 48.82% | 0.1640 |
 | B. Word TF-IDF + Logistic Regression | 71.43% | 0.6790 | 61.76% | 0.5580 |
-| C. Word + Character TF-IDF + LinearSVC | **86.90%** | **0.8572** | **67.06%** | **0.6248** |
+| C. Word + Character TF-IDF + Logistic Regression | **82.74%** | **0.8017** | **69.41%** | **0.6247** |
 
-선택한 세 모델 중 C가 Test Accuracy와 Test Macro-F1 모두 가장 높았습니다. C는 B보다 Accuracy가 약 5.30%p, Macro-F1이 약 0.0669 높았습니다. Test 170개 중 114개를 정확히 분류했으며, 이 결과는 Validation에서 선택한 설정을 고정한 뒤 산출했습니다.
+C는 B보다 Test Accuracy가 약 7.65%p 높았고, Macro-F1은 약 0.0668 높았습니다. Test 170개 중 118개를 정확히 분류했습니다. B와 C 모두 Logistic Regression을 사용하고 선택된 분류기 설정도 `C=10`, `class_weight=balanced`로 같으며, C에서 문자 TF-IDF 특징을 추가한 차이를 비교했습니다.
+
+### 추가 실험 D1: LinearSVC
+
+D1은 공식 A/B/C 비교와 별도로 수행한 Word + Character TF-IDF + LinearSVC 실험입니다. 이미 완료한 Test 결과는 Accuracy 67.06%, Macro-F1 0.6248입니다. D1은 B에서 문자 특징만 추가한 비교가 아니라 분류기까지 달라지는 별도 실험이므로 공식 one-factor 비교표에는 포함하지 않고 참고 결과로 제시합니다.
+
+| 모델 | Validation Accuracy | Validation Macro-F1 | Test Accuracy | Test Macro-F1 |
+|---|---:|---:|---:|---:|
+| D1. Word + Character TF-IDF + LinearSVC | 86.90% | 0.8572 | 67.06% | 0.6248 |
 
 ### C Validation 하이퍼파라미터 선택
 
 C의 설정은 Test가 아닌 Validation 결과를 기준으로 선택했습니다.
 
-| 변경 요소 | 후보 및 선택 결과 | 선택 Validation Macro-F1 |
-|---|---|---:|
-| 분류기 / C | LinearSVC, C=1.0 (C≥1 후보는 동률) | 0.8074 |
-| 문자 n-gram | (2,2) 선택 | 0.8311 |
-| 문자 `min_df` | 2 선택 | 0.8445 |
-| 문자 특징 가중치 | 1.25 선택 | 0.8572 |
-| 문자 분석기 | `char` 선택 (`char_wb`보다 높음) | 0.8572 |
-| Word Bigram | 미사용 선택 (추가 시 0.8293) | 0.8572 |
-| 종별 sample weight | 미적용 선택 (α=0) | 0.8572 |
-| class weight | `balanced` 선택 (β=1) | 0.8572 |
+| 구분 | B | C |
+|---|---|---|
+| 분류기 | Logistic Regression | Logistic Regression |
+| `C` | 10.0 | 10.0 |
+| `class_weight` | `balanced` | `balanced` |
+| 단어 특징 | Word TF-IDF | Word TF-IDF |
+| 문자 특징 | 미사용 | Character TF-IDF 추가 |
+| 문자 분석기 | - | `char` |
+| 문자 n-gram | - | (2,3) |
+| 문자 `min_df` | - | 1 |
 
-일부 후보는 성능을 높이지 못했습니다. 후보별 전체 결과는 각 실험 CSV에서 확인할 수 있습니다.
+`validation_tuning.csv`에서 B와 C 각각의 후보 설정을 Validation Macro-F1로 비교했습니다. 두 모델의 최종 선택 분류기 설정은 같고, 공식 비교에서 의도적으로 바꾼 특징 요소는 C의 문자 TF-IDF 추가입니다.
 
 ## 오분류 분석
 
-C 최종 Test 결과는 170개 중 114개를 맞혔고 56개를 틀렸습니다. Test Accuracy는 67.06%, Macro-F1은 0.6248입니다.
+C 최종 Test 결과는 170개 중 118개를 맞혔고 52개를 틀렸습니다. Test Accuracy는 69.41%, Macro-F1은 0.6247입니다.
 
 혼동행렬의 클래스 순서는 불꽃, 물, 풀, 전기입니다.
 
 | 실제 타입 | 불꽃 예측 | 물 예측 | 풀 예측 | 전기 예측 |
 |---|---:|---:|---:|---:|
-| 불꽃 | 12 | 16 | 3 | 0 |
-| 물 | 1 | 72 | 7 | 3 |
+| 불꽃 | 10 | 18 | 2 | 1 |
+| 물 | 0 | 79 | 2 | 2 |
 | 풀 | 2 | 16 | 16 | 0 |
-| 전기 | 1 | 6 | 1 | 14 |
+| 전기 | 1 | 7 | 1 | 13 |
 
 | 타입 | Precision | Recall | F1-score | Support |
 |---|---:|---:|---:|---:|
-| 불꽃 | 0.7500 | 0.3871 | 0.5106 | 31 |
-| 물 | 0.6545 | 0.8675 | 0.7461 | 83 |
-| 풀 | 0.5926 | 0.4706 | 0.5246 | 34 |
-| 전기 | 0.8235 | 0.6364 | 0.7179 | 22 |
+| 불꽃 | 0.7692 | 0.3226 | 0.4545 | 31 |
+| 물 | 0.6583 | 0.9518 | 0.7783 | 83 |
+| 풀 | 0.7619 | 0.4706 | 0.5818 | 34 |
+| 전기 | 0.8125 | 0.5909 | 0.6842 | 22 |
 
 ### 대표 오분류 사례
 
 | 실제 → 예측 | 문장 일부 | 가능한 원인 |
 |---|---|---|
-| 불꽃 → 물 | `등의 불꽃으로 공격해올 것이라는 뜻이다.` | 불꽃 표현 외에 주변의 일반적인 표현도 특징 점수에 영향을 주었을 가능성 |
-| 전기 → 불꽃 | `동료가 질 것 같으면 몸에서 나오는 불꽃의 수가 점점 늘어난다.` | `불꽃` 표현이 불꽃 타입과 강하게 연관된 특징으로 작용했을 가능성 |
-| 불꽃 → 물 | `석탄을 태워서 에너지로 사용한다. ... 까만 그을음을 뿜어낸다.` | 학습 데이터에서 충분히 보지 못한 표현의 영향 가능성 |
+| 불꽃 → 물 | `등의 불꽃으로 공격해올 것이라는 뜻이다.` | 불꽃 단서와 주변의 일반적인 행동 표현이 함께 반영됐을 가능성 |
+| 전기 → 물 | `몸의 털은 점점 자란다. 여름이 되면...` | 전기 타입을 드러내는 표현이 부족하고 일반적인 상태 묘사가 중심임 |
+| 풀 → 물 | `태양을 부르는 의식이라 전해진다.` | 식물·꽃·잎 등 풀 타입을 직접 나타내는 단서가 제한적임 |
 
-위 원인은 문장과 모델 특징 점수를 바탕으로 한 해석이며, 특정 단어가 오분류의 유일한 원인이라고 단정하지 않습니다.
+위 원인은 가능한 설명이며 특정 단어 하나가 오분류의 원인이라고 단정할 수 없습니다. D1의 LinearSVC 오분류 10개는 [`results/d1_error_analysis_10.md`](results/d1_error_analysis_10.md)에 따로 보존했습니다.
 
 상세 오분류 10개: [`results/error_analysis_10.md`](results/error_analysis_10.md) · 전체 결과: [`results/c_final_test_errors.csv`](results/c_final_test_errors.csv)
 
 ## 새로운 입력 예측
 
-새로운 한국어 문장을 입력하면 저장된 모델로 타입을 예측할 수 있습니다. 보고서에서는 Train, Validation, Test에 포함되지 않은 문장 5개를 별도로 예측했으며, 이 결과는 Test 성능 계산에 포함하지 않았습니다. 공식 C는 LinearSVC 모델 파일 `models/C_word_char_linearsvc.joblib`을 불러옵니다.
+새로운 한국어 문장을 입력하면 저장된 모델로 타입을 예측할 수 있습니다. 보고서에서는 Train, Validation, Test에 포함되지 않은 문장 5개를 별도로 예측했으며, 이 결과는 Test 성능 계산에 포함하지 않았습니다. 공식 C는 Logistic Regression 모델 파일 `models/C_word_char_tfidf.joblib`을 불러옵니다.
 
 ```powershell
 python -m src.predict --model C --input configs/demo_texts.json
@@ -245,7 +254,7 @@ python -m src.predict --model C --input configs/demo_texts.json
 | 몸속 주머니에 물을 저장 | 물 |
 | 온도·습도에 따라 무늬와 움직임이 변함 | 물 |
 
-이 예측은 기능 확인용이며 Test 성능 계산에는 포함하지 않습니다. 이전 Logistic Regression 모델의 예측 기록은 [`results/demo_predictions_legacy_logistic.csv`](results/demo_predictions_legacy_logistic.csv)에 별도로 보존했습니다.
+이 예측은 기능 확인용이며 Test 성능 계산에는 포함하지 않습니다. D1 모델은 `--model D1`로 선택할 수 있으며 별도 결과 파일에 저장됩니다.
 
 ## 설치 및 실행
 
@@ -264,32 +273,36 @@ python -m src.preprocess
 python -m src.build_vocab
 ```
 
-### A/B 기준 실험 및 이전 Logistic Regression 기록
+### 공식 A/B/C 학습 및 Test 평가
 
 ```powershell
 python -m src.train
 ```
 
-이 명령은 A/B 기준 결과와 이전 Word + Character Logistic Regression 실험을 생성합니다. 결과는 `model_comparison_lr_experiment.csv` 등에 저장되며 공식 C 비교표를 덮어쓰지 않습니다.
+이 명령은 A/B/C의 Validation 설정 선택, 최종 학습, 고정 Test 평가를 수행합니다. 공식 비교표는 `results/model_comparison.csv`에 저장됩니다. C는 Word + Character TF-IDF + Logistic Regression입니다.
 
-### 공식 C 모델 학습 및 최종 평가
+### 추가 실험 D1 재현
+
+이미 완료한 LinearSVC 실험은 아래 명령으로 별도 재현할 수 있습니다.
 
 ```powershell
-python -m src.train_c
-python -m src.evaluate_c_test
+python -m src.tune_d_char_weight
+python -m src.evaluate_d1_test
 ```
 
-- `train_c.py`: Train 데이터로 Word/Character TF-IDF와 LinearSVC를 학습하고 Validation Macro-F1 기준으로 문자 특징 가중치를 선택합니다. Test는 읽지 않습니다.
-- `evaluate_c_test.py`: 저장된 C 모델을 불러와 고정 Test에서 한 번 평가합니다. 결과는 `c_final_test_*.csv/json`과 공식 `model_comparison.csv`에 저장됩니다.
-- 과거 실험 스크립트 `tune_d*.py`, `evaluate_d1_test.py`는 실험 이력을 위해 저장소에 남겨 두었습니다. 제출 및 재현의 기본 경로는 위의 C 전용 스크립트입니다.
+- `tune_d_char_weight.py`: Train/Validation만 사용해 문자 특징 가중치를 선택합니다.
+- `evaluate_d1_test.py`: 선택된 D1 모델을 고정 Test에서 평가합니다.
+- D1의 결과는 `results/d1_final_test_*.csv/json`에 저장되며 공식 A/B/C 결과와 구분합니다.
 
 ### 새로운 입력 예측
 
 ```powershell
 python -m src.predict --model C --input configs/demo_texts.json
+# LinearSVC 추가 실험을 이용한 예측
+python -m src.predict --model D1 --input configs/demo_texts.json
 ```
 
-결과는 `results/demo_predictions.csv`에 저장됩니다. 이 예측은 기능 시연용이며 공식 Test 성능에는 포함하지 않습니다.
+C 예측은 `results/demo_predictions.csv`, D1 예측은 `results/d1_demo_predictions.csv`에 저장됩니다. 두 결과 모두 기능 시연용이며 공식 Test 성능에는 포함하지 않습니다.
 
 **평가 원칙:** Train은 학습, Validation은 설정 선택, Test는 최종 평가에 사용합니다. Test 결과를 확인한 뒤 설정을 변경하지 않습니다.
 
@@ -311,22 +324,24 @@ PokemonNLP/
 │   ├── data_stats.json
 │   ├── vocab_stats.json
 │   ├── tokenization_examples.json
-│   ├── model_comparison.csv           # 공식 A/B/C 비교 (C=LinearSVC)
-│   ├── model_comparison_lr_experiment.csv
-│   ├── demo_predictions.csv           # C 모델 실행 후 생성
-│   ├── demo_predictions_legacy_logistic.csv
+│   ├── model_comparison.csv           # 공식 A/B/C 비교 (C=LogisticRegression)
+│   ├── model_comparison_d1_supplementary.csv
+│   ├── model_comparison_lr_experiment.csv # 이전 기록 보존
+│   ├── demo_predictions.csv
 │   ├── c_final_test_predictions.csv
 │   ├── c_final_test_errors.csv
-│   └── error_analysis_10.md
+│   ├── d1_final_test_predictions.csv
+│   ├── d1_final_test_errors.csv
+│   ├── error_analysis_10.md            # 공식 C 오류 분석
+│   └── d1_error_analysis_10.md         # D1 추가 실험 오류 분석
 ├── src/
 │   ├── preprocess.py
 │   ├── build_vocab.py
 │   ├── tokenization.py
-│   ├── train.py                 # A/B 및 이전 LR 실험
+│   ├── train.py                 # 공식 A/B/C Logistic Regression 실험
 │   ├── predict.py
-│   ├── train_c.py
-│   ├── evaluate_c_test.py
-│   └── tune_d*.py                 # 이전 D1 실험 기록
+│   ├── tune_d*.py               # D1 LinearSVC 추가 실험
+│   └── evaluate_d1_test.py
 ├── vocab.json
 ├── requirements.txt
 ├── changes.md
