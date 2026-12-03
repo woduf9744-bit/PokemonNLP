@@ -4,11 +4,11 @@
 
 ## 1. 데이터 및 어휘
 
-- PokéAPI CSV 고정 revision \`de6760be38b60a3024f1d9054330ff265f0dc619\` 사용
+- PokéAPI CSV 고정 revision `de6760be38b60a3024f1d9054330ff265f0dc619` 사용
 - 한국어 도감 설명 추출, 공백 정리, 빈 설명과 동일 종 내부 중복 처리
-- 포켓몬 종(\`group_id\`) 단위 Train/Validation/Test 분할, seed 42
+- 포켓몬 종(`group_id`) 단위 Train/Validation/Test 분할, seed 42
 - 공백 기준 토큰화, Train only 어휘 구축, min_freq=2
-- \`<PAD>\` ID 0, \`<UNK>\` ID 1
+- `<PAD>` ID 0, `<UNK>` ID 1
 - Validation OOV 통계와 문장→토큰→ID 예시 저장
 - 단어 TF-IDF 및 문자 TF-IDF의 IDF는 Train에서만 적합
 
@@ -18,12 +18,12 @@
 - B: Word TF-IDF + Logistic Regression
 - C: Word + Character TF-IDF + Logistic Regression
 - 공식 B/C 비교의 변경 요인: C에 Character TF-IDF 특징을 추가
-- B와 C 모두 Validation에서 Logistic Regression \`C=10\`, \`class_weight=balanced\` 설정 선택
+- B와 C 모두 Validation에서 Logistic Regression `C=10`, `class_weight=balanced` 설정 선택
 - D1: Word + Character TF-IDF + LinearSVC 추가 실험. 공식 one-factor A/B/C 비교와 구분해 별도 보고
-- 기존 D1 Test 결과는 재학습이나 재튜닝 없이 \`d1_final_test_*\` 파일과 D1 분석 자료로 보존
-- \`src.train\`은 공식 A/B/C 학습·Validation 설정 선택·고정 Test 평가·예측 및 결과 저장을 수행
-- \`src.tune_d_char_weight\`와 \`src.evaluate_d1_test\`는 별도 D1 실험을 재현
-- \`src.predict\`는 B, C, D1 모델을 각각 선택해 새 문장을 예측
+- 기존 D1 Test 결과는 재학습이나 재튜닝 없이 `d1_final_test_*` 파일과 D1 분석 자료로 보존
+- `src.train`은 공식 A/B/C 학습·Validation 설정 선택·고정 Test 평가·예측 및 결과 저장을 수행
+- `src.tune_d_char_weight`와 `src.evaluate_d1_test`는 별도 D1 실험을 재현
+- `src.predict`는 B, C, D1 모델을 각각 선택해 새 문장을 예측
 
 ## 3. 기록된 성능
 
@@ -38,21 +38,21 @@ C의 Test 결과는 이미 수행한 Logistic Regression 실험 기록을 공식
 
 ## 4. 주요 결과 파일
 
-- 공식 비교표: \`results/model_comparison.csv\`
-- D1 포함 보충 비교표: \`results/model_comparison_d1_supplementary.csv\`
-- 공식 C Test 예측·오류·요약: \`results/c_final_test_predictions.csv\`, \`results/c_final_test_errors.csv\`, \`results/c_final_test_summary.json\`
-- 공식 C 오류 사례 10개: \`results/error_analysis_10.md\`
-- D1 Test 예측·오류·요약: \`results/d1_final_test_predictions.csv\`, \`results/d1_final_test_errors.csv\`, \`results/d1_final_test_summary.json\`
-- D1 오류 사례 10개: \`results/d1_error_analysis_10.md\`
-- Validation 후보 비교: \`results/validation_tuning.csv\`
+- 공식 비교표: `results/model_comparison.csv`
+- D1 포함 보충 비교표: `results/model_comparison_d1_supplementary.csv`
+- 공식 C Test 예측·오류·요약: `results/c_final_test_predictions.csv`, `results/c_final_test_errors.csv`, `results/c_final_test_summary.json`
+- 공식 C 오류 사례 10개: `results/error_analysis_10.md`
+- D1 Test 예측·오류·요약: `results/d1_final_test_predictions.csv`, `results/d1_final_test_errors.csv`, `results/d1_final_test_summary.json`
+- D1 오류 사례 10개: `results/d1_error_analysis_10.md`
+- Validation 후보 비교: `results/validation_tuning.csv`
 
 ## 5. 제출 전 재현 확인
 
 - [x] 기존 공식 A/B/C Logistic Regression 실험의 비교 결과와 Test 예측 기록 확인
 - [x] 기존 D1 LinearSVC Test 결과 보존
 - [x] 공식 모델·추가 실험 명칭과 결과 파일을 분리
-- [ ] 새 환경에서 \`python -m src.train\` 전체 실행
-- [ ] 새 환경에서 \`python -m src.tune_d_char_weight\` 및 \`python -m src.evaluate_d1_test\` 실행
+- [ ] 새 환경에서 `python -m src.train` 전체 실행
+- [ ] 새 환경에서 `python -m src.tune_d_char_weight` 및 `python -m src.evaluate_d1_test` 실행
 - [ ] C 및 D1 새 입력 예측을 각각 재생성해 확인
 - [ ] README의 설치·실행 절차를 처음부터 검증
 - [ ] 오류 분석 10개를 문장 원문과 정답·예측 기준으로 최종 검토
