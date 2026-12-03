@@ -1,5 +1,5 @@
 {
-  "note": "아래 5개 문장을 직접 만든 도감 설명으로 바꾸고 python -m src.predict --model C --input configs/demo_texts.json 을 실행하세요. 예측 결과는 시연용이며 정답 라벨이 아닙니다.",
+  "note": "기능 확인용으로 직접 작성한 입력 5개입니다. 예측 결과를 다시 생성하려면 먼저 python -m src.train 을 실행한 뒤 python -m src.predict --model C --input configs/demo_texts.json 을 실행하세요. 결과는 results/demo_predictions.csv에 저장되며 Test 점수에는 포함하지 않습니다.",
   "examples": [
     "몸속에 불꽃을 모아 두었다가 위급할 때 한꺼번에 방출한다.",
     "꼬리 끝에서 꺼지지 않는 작은 불꽃을 피우며 밤길을 밝힌다.",

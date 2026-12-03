@@ -31,7 +31,7 @@ PokemonNLP는 포켓몬의 한국어 도감 설명을 입력받아 불꽃·물·
 | NLP 태스크 | 한국어 문장 단일 레이블 분류 |
 | 입력 | 포켓몬 한국어 도감 설명 |
 | 출력 | 불꽃 / 물 / 풀 / 전기 |
-| 데이터 출처 | [PokéAPI CSV](https://github.com/PokeAPI/pokeapi/tree/de6760be38b60a3024f1d9054330ff265f0dc619/data/v2/csv) (고정 revision) |
+| 데이터 출처 | [PokeAPI CSV](https://github.com/PokeAPI/pokeapi/tree/de6760be38b60a3024f1d9054330ff265f0dc619/data/v2/csv) (고정 revision) |
 | 데이터 분할 단위 | 포켓몬 종(`group_id`) |
 | 난수 시드 | `42` |
 | 평가 지표 | Accuracy, Macro-F1 |
@@ -244,7 +244,7 @@ C 최종 Test 결과는 170개 중 118개를 맞혔고 52개를 틀렸습니다.
 python -m src.predict --model C --input configs/demo_texts.json
 ```
 
-실행 결과는 `results/demo_predictions.csv`에 저장됩니다. 보고서에 기록된 새 문장 5개의 예측은 다음과 같습니다.
+실행 결과는 `results/demo_predictions.csv`에 저장됩니다. 저장소의 `results/demo_predictions_legacy_logistic.csv`는 공식 C 모델 명칭을 정리하기 전의 Logistic Regression 실험에서 저장한 기능 시연 기록입니다. 이 파일은 현재 코드로 다시 생성한 결과가 아니므로, 최신 실행 결과가 필요하면 위 명령을 직접 실행해 `demo_predictions.csv`를 생성합니다.
 
 | 새 입력 문장의 핵심 내용 | 예측 |
 |---|---|
@@ -264,6 +264,15 @@ python -m src.predict --model C --input configs/demo_texts.json
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
+```
+
+### 기본 코드 점검
+
+아래 명령은 Python 문법과 토큰화·데이터 분할의 기본 동작을 확인합니다. 전체 모델 학습이나 Test 점수를 다시 계산하는 검사는 아닙니다.
+
+```powershell
+python -m compileall -q src tests
+python -m unittest discover -s tests -v
 ```
 
 ### 전처리 및 어휘 구축
@@ -332,8 +341,13 @@ PokemonNLP/
 │   ├── c_final_test_errors.csv
 │   ├── d1_final_test_predictions.csv
 │   ├── d1_final_test_errors.csv
+│   ├── demo_predictions_legacy_logistic.csv # 이전 C Logistic Regression 시연 기록
 │   ├── error_analysis_10.md            # 공식 C 오류 분석
 │   └── d1_error_analysis_10.md         # D1 추가 실험 오류 분석
+├── tests/
+│   └── test_project_logic.py
+├── .github/
+│   └── workflows/python-checks.yml
 ├── src/
 │   ├── preprocess.py
 │   ├── build_vocab.py
@@ -369,6 +383,10 @@ PokemonNLP/
 - [LinearSVC](https://scikit-learn.org/stable/modules/generated/sklearn.svm.LinearSVC.html)
 - [joblib](https://joblib.readthedocs.io/)
 
-보고서에 기록한 실행 환경은 Python 3.13.5입니다. 원본 CSV와 모델 바이너리는 저장소에 포함하지 않았습니다. 따라서 새 환경에서 결과를 재현하려면 원본 데이터와 모델을 생성하는 실행 절차를 따라야 합니다.
+보고서에 기록한 실행 환경은 Python 3.13.5입니다. 원본 CSV와 모델 바이너리는 저장소에 포함하지 않았습니다. `src.preprocess`는 고정 revision의 원본 CSV가 로컬에 없으면 PokeAPI 저장소에서 내려받으므로 최초 전처리 시 인터넷 연결이 필요합니다. 전체 결과를 재현하려면 README의 순서대로 데이터와 모델을 생성해야 합니다. GitHub Actions는 문법 검사와 기본 단위 테스트만 실행하며, 전체 학습 및 Test 점수를 자동 재생성하지 않습니다.
 
 이 저장소는 자연어처리 과제 프로젝트를 정리한 자료입니다.
+
+## 자동 점검 범위
+
+GitHub Actions는 `compileall`과 `unittest`를 실행해 Python 파일의 문법, 공백 토큰화, 미등록 토큰 처리, 포켓몬 종 단위 분할의 중복 여부를 확인합니다. 원본 데이터 다운로드, 모델 학습, 저장된 Test 점수 재현은 별도 실행이 필요합니다.

@@ -227,8 +227,7 @@ def main() -> None:
 
         comparison = [{
             "model": "A_majority_baseline",
-            "selected_C": "",
-            "class_weight": "",
+            "classifier": "Majority",
             "valid_accuracy": a_valid_metrics["accuracy"],
             "valid_macro_f1": a_valid_metrics["macro_f1"],
             "test_accuracy": a_test_metrics["accuracy"],
@@ -246,8 +245,7 @@ def main() -> None:
             joblib.dump(model, models_dir / f"{name}.joblib")
             comparison.append({
                 "model": name,
-                "selected_C": params["C"],
-                "class_weight": params["class_weight"] or "none",
+                "classifier": "LogisticRegression",
                 "valid_accuracy": params["valid_accuracy"],
                 "valid_macro_f1": params["valid_macro_f1"],
                 "test_accuracy": score["accuracy"],

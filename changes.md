@@ -78,3 +78,13 @@ C의 Test 결과는 이미 수행한 Logistic Regression 실험 기록을 공식
 ## 8. 역할
 
 개인 과제 기준: 본인 — 주제·데이터 정의, 코드 실행과 결과 확인, GitHub 저장소 관리, 보고서 작성.
+
+
+## 9. 제출 전 저장소 점검 (2026-12-04)
+
+- 공식 비교 CSV와 `src.train`이 같은 열 구성(`model`, `classifier`, Validation/Test Accuracy·Macro-F1)을 기록하도록 정리
+- 기능 시연 예측 파일이 이전 Logistic Regression 실험 기록임을 README와 설정 파일에 명시
+- 토큰화와 포켓몬 종 단위 분할을 확인하는 표준 라이브러리 기반 단위 테스트 추가
+- GitHub Actions에서 Python 문법 검사와 단위 테스트를 수행하도록 설정
+- 중복된 이전 README 패키지와 오래된 제출 체크리스트를 저장소에서 제거
+- 전체 모델 학습/Test 평가 재현은 이번 점검에서 수행하지 않음: 저장소에는 데이터와 모델 바이너리가 포함되지 않으며, 이 실행 환경에서는 GitHub/PokeAPI 원본 다운로드 경로에 접근할 수 없었음
