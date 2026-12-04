@@ -1,10 +1,16 @@
-<p align="center">
-  <img src="assets/pokemonnlp-banner.png" width="100%" alt="PokemonNLP 프로젝트 목적">
-</p>
+![PokemonNLP 프로젝트 목적](assets/pokemonnlp-banner.png)
 
 <h1 align="center">PokemonNLP</h1>
 <p align="center">한국어 포켓몬 도감 설명을 활용한 자연어처리 기반 타입 분류 프로젝트</p>
 <p align="center"><b>한국어 문장 → 텍스트 특징 추출 → 분류 모델 → 불꽃 · 물 · 풀 · 전기</b></p>
+
+## 프로젝트 한눈에 보기
+
+| NLP 처리 과정 | 모델 성능 비교 |
+|---|---|
+| ![PokemonNLP NLP 처리 흐름](assets/nlp-pipeline.png) | ![A, B, C 모델 성능 비교](assets/model-comparison-final.svg) |
+
+---
 
 ---
 
@@ -61,7 +67,7 @@ PokemonNLP는 포켓몬의 한국어 도감 설명을 입력받아 불꽃·물·
 
 같은 포켓몬 종에 속한 설명이 Train, Validation, Test에 나뉘어 들어가지 않도록 **포켓몬 종 단위로 분할**했습니다. 난수 시드는 `42`입니다.
 
-<p align="center"><img src="assets/data-split.png" width="85%" alt="포켓몬 종 단위 데이터 분할"></p>
+![포켓몬 종 단위 데이터 분할](assets/data-split.png)
 
 | 분할 | 포켓몬 종 | 도감 설명 | 사용 목적 |
 |---|---:|---:|---|
@@ -133,7 +139,7 @@ OOV = \frac{1,048}{1,929} \times 100 \approx 54.33\%
 
 ## 모델 작동 과정
 
-<p align="center"><img src="assets/nlp-pipeline.png" width="100%" alt="PokemonNLP NLP 처리 흐름"></p>
+![PokemonNLP NLP 처리 흐름](assets/nlp-pipeline.png)
 
 문장이 입력되면 공백 기준으로 토큰화하고, 학습 데이터에서 적합한 TF-IDF 변환기를 이용해 특징 벡터를 생성합니다. 이후 분류기가 특징 벡터를 바탕으로 네 가지 타입 중 하나를 예측합니다.
 
@@ -169,7 +175,7 @@ OOV = \frac{1,048}{1,929} \times 100 \approx 54.33\%
 
 ### Test 성능
 
-<p align="center"><img src="assets/model-comparison-final.svg" width="100%" alt="A, B, C 모델의 Test Accuracy와 Macro-F1 비교"></p>
+![A, B, C 모델의 Test Accuracy와 Macro-F1 비교](assets/model-comparison-final.svg)
 
 | 모델 | Validation Accuracy | Validation Macro-F1 | Test Accuracy | Test Macro-F1 |
 |---|---:|---:|---:|---:|
