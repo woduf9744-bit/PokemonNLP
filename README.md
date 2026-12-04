@@ -4,11 +4,7 @@
 <p align="center">한국어 포켓몬 도감 설명을 활용한 자연어처리 기반 타입 분류 프로젝트</p>
 <p align="center"><b>한국어 문장 → 텍스트 특징 추출 → 분류 모델 → 불꽃 · 물 · 풀 · 전기</b></p>
 
-## 프로젝트 한눈에 보기
-
-| NLP 처리 과정 | 모델 성능 비교 |
-|---|---|
-| ![PokemonNLP NLP 처리 흐름](assets/nlp-pipeline.png) | ![A, B, C 모델 성능 비교](assets/model-comparison-final.svg) |
+![PokemonNLP 프로젝트 전체 개요: 데이터 구성, NLP 처리 과정, 모델 평가 및 구현 내용](assets/project-overview.svg)
 
 ---
 
