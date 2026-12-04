@@ -1,7 +1,0 @@
-﻿model,C,class_weight,train_descriptions,valid_descriptions,valid_accuracy,valid_macro_f1,selected
-D_word_char_tfidf_linearsvc,0.1,balanced,766,168,0.8214285714285714,0.7959588694424464,False
-D_word_char_tfidf_linearsvc,1.0,balanced,766,168,0.8273809523809523,0.8074422222161458,True
-D_word_char_tfidf_linearsvc,3.0,balanced,766,168,0.8273809523809523,0.8074422222161458,False
-D_word_char_tfidf_linearsvc,10.0,balanced,766,168,0.8273809523809523,0.8074422222161458,False
-D_word_char_tfidf_linearsvc,30.0,balanced,766,168,0.8273809523809523,0.8074422222161458,False
-D_word_char_tfidf_linearsvc,100.0,balanced,766,168,0.8273809523809523,0.8074422222161458,False
