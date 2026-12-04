@@ -330,6 +330,7 @@ PokemonNLP/
 │   └── demo_texts.json
 ├── data/                    # 원본·전처리 데이터는 업로드 제외
 ├── models/                  # 모델 바이너리는 업로드 제외
+│   └── README.md
 ├── results/
 │   ├── data_stats.json
 │   ├── vocab_stats.json
@@ -357,8 +358,6 @@ PokemonNLP/
 │   ├── tune_d_char_weight.py    # D1 추가 실험의 Validation 설정 선택
 │   ├── evaluate_d1_test.py      # 선택된 D1 모델의 최종 Test 평가
 │   └── predict.py
-├── models/
-│   └── README.md                # 모델 파일 생성 방법
 ├── vocab.json
 ├── requirements.txt
 ├── changes.md
