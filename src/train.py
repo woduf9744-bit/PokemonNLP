@@ -233,7 +233,6 @@ def main() -> None:
             "test_accuracy": a_test_metrics["accuracy"],
             "test_macro_f1": a_test_metrics["macro_f1"],
         }]
-        prediction_table = []
         final_models = {}
         for kind, name in (("B", "B_word_tfidf"), ("C", "C_word_char_tfidf")):
             params = selected[kind]
@@ -251,14 +250,6 @@ def main() -> None:
                 "test_accuracy": score["accuracy"],
                 "test_macro_f1": score["macro_f1"],
             })
-            for row, predicted in zip(test_rows, y_pred):
-                prediction_table.append({
-                    "id": row.get("id", ""),
-                    "group_id": row.get("group_id", ""),
-                    "text": row["text"],
-                    "true_label": row["label"],
-                    f"{kind}_prediction": predicted,
-                })
             report = classification_report(y_test, y_pred, labels=LABEL_ORDER,
                                             output_dict=True, zero_division=0)
             report_name = "c_final_test_report.json" if kind == "C" else "b_final_test_report.json"
