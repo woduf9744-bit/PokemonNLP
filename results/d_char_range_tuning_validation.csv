@@ -1,4 +1,0 @@
-﻿model,char_ngram_min,char_ngram_max,C,class_weight,train_descriptions,valid_descriptions,valid_accuracy,valid_macro_f1,is_existing_baseline_2_3,selected
-D_word_char_tfidf_linearsvc,2,2,1.0,balanced,766,168,0.8452380952380952,0.8310779536894672,False,True
-D_word_char_tfidf_linearsvc,2,3,1.0,balanced,766,168,0.8273809523809523,0.8074422222161458,True,False
-D_word_char_tfidf_linearsvc,2,4,1.0,balanced,766,168,0.7976190476190477,0.7682919621749409,False,False
