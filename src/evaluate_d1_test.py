@@ -155,7 +155,6 @@ def main() -> None:
     results_dir.mkdir(parents=True, exist_ok=True)
     predictions_path = results_dir / "d1_final_test_predictions.csv"
     errors_path = results_dir / "d1_final_test_errors.csv"
-    report_path = results_dir / "d1_final_test_report.json"
     summary_path = results_dir / "d1_final_test_summary.json"
     write_csv(predictions_path, prediction_rows)
     write_csv(errors_path, error_rows)
@@ -198,13 +197,8 @@ def main() -> None:
         "tuning_after_test": False,
         "saved_predictions": str(predictions_path),
         "saved_errors": str(errors_path),
-        "saved_report": str(report_path),
         "saved_summary": str(summary_path),
     }
-    report_path.write_text(
-        json.dumps({**summary, "classification_report": report}, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
     summary_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=2))
 
