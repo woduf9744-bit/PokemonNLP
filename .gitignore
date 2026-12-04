@@ -47,5 +47,3 @@ runs/
 
 # Deliberately track vocab.json, configs, small results, report PDFs.
 
-# Locally trained model binaries and generated prediction files
-models/*.joblib
