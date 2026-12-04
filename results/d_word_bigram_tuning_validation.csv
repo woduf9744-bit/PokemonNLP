@@ -1,3 +1,0 @@
-﻿experiment,word_bigram_added,word_bigram_ngram_range,word_bigram_min_df,word_bigram_weight,word_weight,character_analyzer,character_ngram_range,character_min_df,character_weight,classifier,C,class_weight,train_descriptions,valid_descriptions,valid_accuracy,valid_macro_f1,selected
-D1_baseline_no_word_bigram,False,not_used,not_used,not_used,1.0,char,2-2,2,1.25,LinearSVC,1.0,balanced,766,168,0.8690476190476191,0.8572368849788206,True
-D2_plus_word_bigram,True,2-2,2,1.0,1.0,char,2-2,2,1.25,LinearSVC,1.0,balanced,766,168,0.8452380952380952,0.8293125805625989,False
