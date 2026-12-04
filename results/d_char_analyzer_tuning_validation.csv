@@ -1,3 +1,0 @@
-﻿model,character_analyzer,character_ngram_range,character_min_df,word_feature_weight,character_feature_weight,C,class_weight,train_descriptions,valid_descriptions,valid_accuracy,valid_macro_f1,is_existing_char_baseline,selected
-D1_word_char_linearsvc_char2gram_min_df2_weight1.25,char,2-2,2,1.0,1.25,1.0,balanced,766,168,0.8690476190476191,0.8572368849788206,True,True
-D1_word_char_linearsvc_char2gram_min_df2_weight1.25,char_wb,2-2,2,1.0,1.25,1.0,balanced,766,168,0.8690476190476191,0.8530360321258915,False,False
