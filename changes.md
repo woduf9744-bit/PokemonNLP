@@ -46,18 +46,15 @@ C의 Test 결과는 이미 수행한 Logistic Regression 실험 기록을 공식
 - D1 오류 사례 10개: `results/d1_error_analysis_10.md`
 - Validation 후보 비교: `results/validation_tuning.csv`
 
-## 5. 제출 전 재현 확인
+## 5. 재현 및 검증 범위
 
-- [x] 기존 공식 A/B/C Logistic Regression 실험의 비교 결과와 Test 예측 기록 확인
-- [x] 기존 D1 LinearSVC Test 결과 보존
-- [x] 공식 모델·추가 실험 명칭과 결과 파일을 분리
-- [ ] 새 환경에서 `python -m src.train` 전체 실행
-- [ ] 새 환경에서 `python -m src.tune_d_char_weight` 및 `python -m src.evaluate_d1_test` 실행
-- [ ] C 및 D1 새 입력 예측을 각각 재생성해 확인
-- [ ] README의 설치·실행 절차를 처음부터 검증
-- [ ] 오류 분석 10개를 문장 원문과 정답·예측 기준으로 최종 검토
+- GitHub Actions에서 Python 문법 검사와 단위 테스트 실행 성공
+- 자동 테스트는 공백 토큰화, 미등록 토큰 처리, 포켓몬 종 단위 분할의 기본 동작을 확인
+- 이번 저장소 정리에서는 전체 모델 재학습, D1 최종 Test 재평가, 새 입력 예측을 다시 실행하지 않음
+- 따라서 저장된 Accuracy와 Macro-F1은 이전 로컬 실행에서 생성한 결과이며, CI가 해당 점수를 새로 계산한 것은 아님
+- 원본 데이터와 모델 바이너리는 저장소에서 제외되어 있으므로 전체 재현은 README의 설치·전처리·학습 명령으로 별도 실행해야 함
 
-자동으로 작성된 가능한 원인 문구는 모델 내부 판단을 확인한 사실이 아니라 사람이 검토할 가설로 취급합니다.
+자동 생성된 오류 원인 문구는 모델 내부 판단을 확인한 사실이 아니라 사람이 검토할 가설로 취급합니다.
 
 ## 6. AI 도구 사용 내역
 
