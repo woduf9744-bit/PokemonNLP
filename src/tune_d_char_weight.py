@@ -1,6 +1,6 @@
 """Tune only the character-feature weight for the D1 LinearSVC model.
 
-Run from the PokemonNLP_Start project root:
+Run from the PokemonNLP project root:
     python -m src.tune_d_char_weight
 
 Assignment constraints:
