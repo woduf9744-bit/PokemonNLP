@@ -321,6 +321,7 @@ C 예측은 `results/demo_predictions.csv`, D1 예측은 `results/d1_demo_predic
 PokemonNLP/
 ├── assets/
 │   ├── pokemonnlp-banner.png
+│   ├── project-overview.svg
 │   ├── data-split.png
 │   ├── nlp-pipeline.png
 │   └── model-comparison-final.svg
@@ -353,9 +354,11 @@ PokemonNLP/
 │   ├── build_vocab.py
 │   ├── tokenization.py
 │   ├── train.py                 # 공식 A/B/C Logistic Regression 실험
-│   ├── predict.py
-│   ├── tune_d*.py               # D1 LinearSVC 추가 실험
-│   └── evaluate_d1_test.py
+│   ├── tune_d_char_weight.py    # D1 추가 실험의 Validation 설정 선택
+│   ├── evaluate_d1_test.py      # 선택된 D1 모델의 최종 Test 평가
+│   └── predict.py
+├── models/
+│   └── README.md                # 모델 파일 생성 방법
 ├── vocab.json
 ├── requirements.txt
 ├── changes.md
