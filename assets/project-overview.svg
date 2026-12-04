@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1020" viewBox="0 0 1200 1020">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10192d"/><stop offset="1" stop-color="#1c2a43"/></linearGradient>
+  <linearGradient id="hero" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#21395a"/><stop offset="1" stop-color="#263b57"/></linearGradient>
+  <style>
+    .t{font-family:Arial,'Noto Sans KR',sans-serif;fill:#f8fafc}
+    .muted{fill:#bdc9d8;font-family:Arial,'Noto Sans KR',sans-serif}
+    .h{font-size:28px;font-weight:700}
+    .sub{font-size:17px}
+    .num{font-size:36px;font-weight:700}
+    .small{font-size:15px}
+    .tiny{font-size:13px}
+  </style>
+</defs>
+<rect width="1200" height="1020" rx="28" fill="url(#bg)"/>
+<rect x="34" y="28" width="1132" height="176" rx="22" fill="url(#hero)" stroke="#49617e" stroke-width="1.5"/>
+<text x="66" y="80" class="muted" font-size="16" letter-spacing="3">KOREAN NLP · TEXT CLASSIFICATION</text>
+<text x="66" y="133" class="t" font-size="48" font-weight="800">PokemonNLP</text>
+<text x="68" y="169" class="muted" font-size="19">한국어 포켓몬 도감 설명으로 타입을 분류하는 자연어처리 프로젝트</text>
+<g transform="translate(825,55)">
+ <rect width="300" height="42" rx="21" fill="#314a68"/>
+ <circle cx="23" cy="21" r="7" fill="#f97316"/><text x="40" y="27" class="t" font-size="16">불꽃</text>
+ <circle cx="105" cy="21" r="7" fill="#38bdf8"/><text x="122" y="27" class="t" font-size="16">물</text>
+ <circle cx="174" cy="21" r="7" fill="#4ade80"/><text x="191" y="27" class="t" font-size="16">풀</text>
+ <circle cx="242" cy="21" r="7" fill="#facc15"/><text x="259" y="27" class="t" font-size="16">전기</text>
+</g>
+<text x="828" y="143" class="muted" font-size="15">문장 입력 → 특징 추출 → 타입 예측</text>
+
+<!-- Dataset -->
+<text x="44" y="251" class="t h">DATASET</text>
+<text x="182" y="251" class="muted sub">포켓몬 종 단위로 분리해 데이터 누수 방지</text>
+<g>
+ <rect x="42" y="273" width="350" height="116" rx="16" fill="#24344d" stroke="#405675"/>
+ <text x="66" y="310" class="muted small">전체 도감 설명</text><text x="66" y="357" class="t num">1,104</text><text x="200" y="355" class="muted sub">개 문장</text>
+ <rect x="425" y="273" width="350" height="116" rx="16" fill="#24344d" stroke="#405675"/>
+ <text x="449" y="310" class="muted small">포켓몬 종</text><text x="449" y="357" class="t num">172</text><text x="548" y="355" class="muted sub">종</text>
+ <rect x="808" y="273" width="350" height="116" rx="16" fill="#24344d" stroke="#405675"/>
+ <text x="832" y="310" class="muted small">중복 설명 정리</text><text x="832" y="357" class="t num">361</text><text x="953" y="355" class="muted sub">개 제거</text>
+</g>
+<g transform="translate(42,408)">
+ <rect width="1116" height="77" rx="14" fill="#1c2c43" stroke="#405675"/>
+ <text x="22" y="29" class="muted small">TRAIN</text><text x="22" y="58" class="t" font-size="23" font-weight="700">766</text>
+ <rect x="130" y="23" width="610" height="17" rx="8" fill="#34465f"/><rect x="130" y="23" width="423" height="17" rx="8" fill="#60a5fa"/>
+ <text x="770" y="29" class="muted small">VALIDATION</text><text x="770" y="58" class="t" font-size="23" font-weight="700">168</text>
+ <text x="930" y="29" class="muted small">TEST</text><text x="930" y="58" class="t" font-size="23" font-weight="700">170</text>
+</g>
+
+<!-- Pipeline -->
+<text x="44" y="535" class="t h">NLP PIPELINE</text>
+<text x="278" y="535" class="muted sub">직접 구성한 텍스트 분류 과정</text>
+<g transform="translate(42,557)">
+ <rect width="245" height="104" rx="16" fill="#263a55" stroke="#57708e"/>
+ <text x="122" y="39" text-anchor="middle" class="muted small">INPUT</text><text x="122" y="72" text-anchor="middle" class="t" font-size="20" font-weight="700">한국어 도감 문장</text>
+ <path d="M297 52 H330 M320 42 L330 52 L320 62" fill="none" stroke="#9fb3ca" stroke-width="3" stroke-linecap="round"/>
+ <rect x="342" width="245" height="104" rx="16" fill="#263a55" stroke="#57708e"/>
+ <text x="464" y="39" text-anchor="middle" class="muted small">FEATURES</text><text x="464" y="72" text-anchor="middle" class="t" font-size="20" font-weight="700">Word + Char TF-IDF</text>
+ <path d="M597 52 H630 M620 42 L630 52 L620 62" fill="none" stroke="#9fb3ca" stroke-width="3" stroke-linecap="round"/>
+ <rect x="642" width="205" height="104" rx="16" fill="#263a55" stroke="#57708e"/>
+ <text x="744" y="39" text-anchor="middle" class="muted small">CLASSIFIER</text><text x="744" y="72" text-anchor="middle" class="t" font-size="20" font-weight="700">Logistic Regression</text>
+ <path d="M857 52 H890 M880 42 L890 52 L880 62" fill="none" stroke="#9fb3ca" stroke-width="3" stroke-linecap="round"/>
+ <rect x="902" width="214" height="104" rx="16" fill="#263a55" stroke="#57708e"/>
+ <text x="1009" y="39" text-anchor="middle" class="muted small">OUTPUT</text><text x="1009" y="72" text-anchor="middle" class="t" font-size="20" font-weight="700">4가지 타입 예측</text>
+</g>
+
+<!-- Results -->
+<text x="44" y="713" class="t h">TEST PERFORMANCE</text>
+<text x="344" y="713" class="muted sub">동일한 Test 170개 기준 · Accuracy / Macro-F1</text>
+<g transform="translate(42,735)">
+ <rect width="1116" height="190" rx="16" fill="#1c2c43" stroke="#405675"/>
+ <text x="24" y="35" class="muted small">MODEL</text><text x="205" y="35" class="muted small">ACCURACY</text><text x="720" y="35" class="muted small">MACRO-F1</text>
+ <text x="24" y="77" class="t" font-size="19" font-weight="700">A · Majority</text>
+ <rect x="205" y="58" width="395" height="22" rx="11" fill="#34465f"/><rect x="205" y="58" width="193" height="22" rx="11" fill="#64748b"/>
+ <text x="615" y="77" class="t" font-size="18">48.82%</text><text x="720" y="77" class="t" font-size="18">0.1640</text>
+ <text x="24" y="123" class="t" font-size="19" font-weight="700">B · Word TF-IDF</text>
+ <rect x="205" y="104" width="395" height="22" rx="11" fill="#34465f"/><rect x="205" y="104" width="244" height="22" rx="11" fill="#60a5fa"/>
+ <text x="615" y="123" class="t" font-size="18">61.76%</text><text x="720" y="123" class="t" font-size="18">0.5580</text>
+ <text x="24" y="169" class="t" font-size="19" font-weight="700" fill="#86efac">C · Word + Char</text>
+ <rect x="205" y="150" width="395" height="22" rx="11" fill="#34465f"/><rect x="205" y="150" width="274" height="22" rx="11" fill="#22c55e"/>
+ <text x="615" y="169" class="t" font-size="18" font-weight="700">69.41%</text><text x="720" y="169" class="t" font-size="18" font-weight="700">0.6247</text>
+ <text x="885" y="76" class="muted tiny">A: 기준선</text><text x="885" y="122" class="muted tiny">B: 단어 특징</text><text x="885" y="168" class="muted tiny">C: 문자 특징 추가</text>
+</g>
+<text x="44" y="962" class="t" font-size="18" font-weight="700">직접 구현:</text>
+<text x="158" y="962" class="muted" font-size="16">전처리 · 종 단위 분할 · 어휘 구축 · TF-IDF · 모델 비교 · 혼동행렬 · 오류 분석 · 새 문장 예측</text>
+<text x="44" y="993" class="muted tiny">D1 추가 실험(Word + Character TF-IDF + LinearSVC): Test Accuracy 67.06%, Macro-F1 0.6248 · 공식 A/B/C 비교와 별도</text>
+</svg>
