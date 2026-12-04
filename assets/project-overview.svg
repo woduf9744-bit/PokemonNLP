@@ -40,7 +40,7 @@
 <g transform="translate(42,408)">
  <rect width="1116" height="77" rx="14" fill="#1c2c43" stroke="#405675"/>
  <text x="22" y="29" class="muted small">TRAIN</text><text x="22" y="58" class="t" font-size="23" font-weight="700">766</text>
- <rect x="130" y="23" width="610" height="17" rx="8" fill="#34465f"/><rect x="130" y="23" width="423" height="17" rx="8" fill="#60a5fa"/>
+ <rect x="130" y="23" width="610" height="17" rx="8" fill="#34465f"/><rect x="130" y="23" width="423" height="17" rx="8" fill="#60a5fa"/><rect x="553" y="23" width="93" height="17" fill="#a78bfa"/><rect x="646" y="23" width="94" height="17" rx="8" fill="#f59e0b"/>
  <text x="770" y="29" class="muted small">VALIDATION</text><text x="770" y="58" class="t" font-size="23" font-weight="700">168</text>
  <text x="930" y="29" class="muted small">TEST</text><text x="930" y="58" class="t" font-size="23" font-weight="700">170</text>
 </g>
