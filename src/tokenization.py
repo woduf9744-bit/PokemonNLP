@@ -1,4 +1,4 @@
-"""Shared tokenizer for the starter's own vocabulary baseline."""
+"""Shared whitespace tokenizer and vocabulary encoder."""
 
 
 def tokenize(text: str) -> list[str]:
