@@ -4,9 +4,9 @@
   "model_file": "models\\D_word_char_linearsvc_char2_min_df2_weight_tuned.joblib",
   "model_settings_from_selected_experiment": {
     "classifier": "LinearSVC",
-    "C": 1.0,
+    "C": 1,
     "class_weight": "balanced",
-    "word_feature_weight": 1.0,
+    "word_feature_weight": 1,
     "character_feature_weight": 1.25,
     "character_analyzer": "char",
     "character_ngram_range": [
@@ -84,43 +84,42 @@
       "precision": 0.75,
       "recall": 0.3870967741935484,
       "f1-score": 0.5106382978723404,
-      "support": 31.0
+      "support": 31
     },
     "물": {
       "precision": 0.6545454545454545,
       "recall": 0.8674698795180723,
       "f1-score": 0.7461139896373057,
-      "support": 83.0
+      "support": 83
     },
     "풀": {
       "precision": 0.5925925925925926,
       "recall": 0.47058823529411764,
       "f1-score": 0.5245901639344263,
-      "support": 34.0
+      "support": 34
     },
     "전기": {
       "precision": 0.8235294117647058,
       "recall": 0.6363636363636364,
       "f1-score": 0.717948717948718,
-      "support": 22.0
+      "support": 22
     },
     "accuracy": 0.6705882352941176,
     "macro avg": {
       "precision": 0.7051668647256882,
       "recall": 0.5903796313423436,
       "f1-score": 0.6248227923481976,
-      "support": 170.0
+      "support": 170
     },
     "weighted avg": {
       "precision": 0.6814298113779083,
       "recall": 0.6705882352941176,
       "f1-score": 0.6552246220151836,
-      "support": 170.0
+      "support": 170
     }
   },
   "tuning_after_test": false,
   "saved_predictions": "results\\d1_final_test_predictions.csv",
   "saved_errors": "results\\d1_final_test_errors.csv",
-  "saved_report": "results\\d1_final_test_report.json",
   "saved_summary": "results\\d1_final_test_summary.json"
 }
