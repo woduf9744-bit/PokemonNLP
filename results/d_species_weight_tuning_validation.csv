@@ -1,4 +1,0 @@
-﻿experiment,sample_weight_alpha,sample_weight_rule,C,class_weight,word_feature_weight,character_feature_weight,character_analyzer,character_ngram_range,character_min_df,train_descriptions,valid_descriptions,train_species,valid_species,valid_accuracy,valid_macro_f1,is_unweighted_baseline,selected
-D1_species_sample_weight,0.0,"count(group_id)^(-alpha), normalized_mean_1",1.0,balanced,1.0,1.25,char,2-2,2,766,168,120,26,0.8690476190476191,0.8572368849788206,True,True
-D1_species_sample_weight,0.5,"count(group_id)^(-alpha), normalized_mean_1",1.0,balanced,1.0,1.25,char,2-2,2,766,168,120,26,0.8630952380952381,0.8496826072824749,False,False
-D1_species_sample_weight,1.0,"count(group_id)^(-alpha), normalized_mean_1",1.0,balanced,1.0,1.25,char,2-2,2,766,168,120,26,0.8571428571428571,0.8418338102178852,False,False
